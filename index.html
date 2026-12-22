@@ -214,6 +214,16 @@
     const inspectorName = document.getElementById('inspector-name');
     const inspectorCopy = document.getElementById('inspector-copy');
     const deviceFrame = document.getElementById('device-frame');
+    const buttonRoutes = {
+      'start-ai-btn': 'p03-ai-start',
+      'direct-find-btn': 'p02-categories',
+      'nearby-space-btn': 'p11-spaces',
+      'quick-orders-btn': 'p13-orders',
+      'hero-categories-btn': 'p02-categories',
+      'open-categories-btn': 'p02-categories',
+      'view-all-categories-btn': 'p02-categories',
+    };
+    const mainTabRoutes = { '首页': 'p01-home', '找妆': 'p02-categories', '订单': 'p13-orders', '我的': 'p14-profile' };
     let activeIndex = 0;
 
     function setActive(index, updateFrame = true) {
@@ -256,6 +266,30 @@
 
     frame.addEventListener('load', () => {
       try {
+        const screenDocument = frame.contentDocument;
+        if (screenDocument && !screenDocument.documentElement.dataset.demoNavigationBound) {
+          screenDocument.documentElement.dataset.demoNavigationBound = 'true';
+          screenDocument.addEventListener('click', (event) => {
+            const target = event.target instanceof Element ? event.target : null;
+            if (!target) return;
+            const button = target.closest('button');
+            if (!button) return;
+
+            let destination = buttonRoutes[button.id];
+            if (!destination && button.closest('nav[aria-label="小程序主导航"]')) {
+              const label = button.querySelector('[data-design-text-token="label-sm"]')?.textContent.trim();
+              destination = mainTabRoutes[label];
+            }
+            if (!destination) return;
+
+            event.preventDefault();
+            event.stopPropagation();
+            event.stopImmediatePropagation();
+            const nextIndex = screens.findIndex((item) => item.id === destination);
+            if (nextIndex >= 0) setActive(nextIndex);
+          }, true);
+        }
+
         const path = frame.contentWindow.location.pathname;
         const matchedIndex = screens.findIndex((item) => path.endsWith('/' + item.file));
         if (matchedIndex !== -1 && matchedIndex !== activeIndex) setActive(matchedIndex, false);
