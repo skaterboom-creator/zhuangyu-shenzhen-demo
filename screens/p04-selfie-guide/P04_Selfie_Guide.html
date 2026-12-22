@@ -395,10 +395,26 @@
       guideTitle.textContent = '等待摄像头开启';
       guideSub.textContent = '当前为静态示意线框，实时检测还未开始';
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({
+        let requestTimedOut = false;
+        let requestTimer;
+        const cameraRequest = navigator.mediaDevices.getUserMedia({
           video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 960 } },
           audio: false,
         });
+        cameraRequest.then((lateStream) => {
+          if (requestTimedOut || cameraState.dead) lateStream.getTracks().forEach((track) => track.stop());
+        }).catch(() => {});
+        const stream = await Promise.race([
+          cameraRequest,
+          new Promise((resolve, reject) => {
+            requestTimer = window.setTimeout(() => {
+              requestTimedOut = true;
+              const timeoutError = new Error('Camera request timed out');
+              timeoutError.name = 'TimeoutError';
+              reject(timeoutError);
+            }, 12000);
+          }),
+        ]).finally(() => window.clearTimeout(requestTimer));
         if (cameraState.dead) {
           stream.getTracks().forEach((track) => track.stop());
           return;
@@ -425,14 +441,20 @@
         clearTracking();
         const message = error && error.name === 'NotAllowedError'
           ? '摄像头权限未开启 · 演示线框'
+          : error && error.name === 'TimeoutError'
+            ? '摄像头响应超时 · 演示线框'
           : error && error.name === 'NotFoundError'
             ? '没有找到摄像头 · 演示线框'
             : error && error.name === 'NotReadableError'
               ? '摄像头暂不可用 · 演示线框'
               : '摄像头连接失败 · 演示线框';
         setStatus(message, false, true);
-        guideTitle.textContent = error && error.name === 'NotReadableError' ? '摄像头被占用或系统暂不可用' : '尚未进行实时追踪';
-        guideSub.textContent = '静态线框不代表真实检测；允许摄像头后可重试';
+        guideTitle.textContent = error && error.name === 'NotReadableError'
+          ? '摄像头被占用或系统暂不可用'
+          : error && error.name === 'TimeoutError'
+            ? '摄像头没有响应，可再试一次'
+            : '尚未进行实时追踪';
+        guideSub.textContent = '当前是静态示意；允许摄像头后可重试';
         cameraDescription.textContent = '当前只显示标注清楚的演示线框，动态引导线需要摄像头正常工作';
         modelState.textContent = '关键点模型已就绪 · 摄像头连接失败';
         cameraStartLabel.textContent = '重试追踪';
