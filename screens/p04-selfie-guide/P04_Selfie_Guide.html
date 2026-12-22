@@ -22,8 +22,28 @@
     .anim-scan-line {
       animation: scanSweep 3.2s ease-in-out infinite;
     }
+    .camera-stage { isolation: isolate; }
+    .face-tracking-canvas { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100%; pointer-events: none; }
+    .cam-status-text { max-width: 155px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .live-dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #d8e7ff; box-shadow: 0 0 0 3px rgba(216, 231, 255, .13); transition: background .2s ease, box-shadow .2s ease; }
+    .live-dot.is-tracking { background: #59f2bd; box-shadow: 0 0 0 4px rgba(89, 242, 189, .18), 0 0 13px rgba(89, 242, 189, .82); }
+    .live-dot.is-error { background: #ffc274; box-shadow: 0 0 0 3px rgba(255, 194, 116, .16); }
+    .face-tracking-box { display: none; position: absolute; z-index: 7; pointer-events: none; border: 1px solid rgba(104, 245, 204, .68); border-radius: 44% 44% 41% 41% / 38% 38% 54% 54%; box-shadow: 0 0 22px rgba(67, 235, 197, .14), inset 0 0 20px rgba(67, 235, 197, .05); transition: left 90ms linear, top 90ms linear, width 90ms linear, height 90ms linear; }
+    .face-tracking-box.is-visible { display: block; }
+    .face-tracking-box::before, .face-tracking-box::after { content: ""; position: absolute; left: 50%; width: 5px; height: 5px; border: 1px solid #91ffe0; border-radius: 50%; background: rgba(16, 40, 80, .75); transform: translateX(-50%); box-shadow: 0 0 9px rgba(89, 242, 189, .7); }
+    .face-tracking-box::before { top: 18%; }
+    .face-tracking-box::after { bottom: 16%; }
+    .face-track-label { position: absolute; top: -24px; left: 4px; padding: 3px 6px; border: 1px solid rgba(145, 255, 224, .28); border-radius: 5px; background: rgba(16, 40, 80, .72); color: #cafff1; font: 600 9px/1.2 "Source Code Pro", monospace; letter-spacing: .05em; white-space: nowrap; }
+    .face-tracking-box .bracket { position: absolute; width: 11px; height: 11px; border-color: rgba(158, 255, 226, .96); border-style: solid; }
+    .face-tracking-box .bracket:nth-child(2) { top: -1px; left: -1px; border-width: 1.5px 0 0 1.5px; border-radius: 5px 0 0; }
+    .face-tracking-box .bracket:nth-child(3) { top: -1px; right: -1px; border-width: 1.5px 1.5px 0 0; border-radius: 0 5px 0 0; }
+    .face-tracking-box .bracket:nth-child(4) { right: -1px; bottom: -1px; border-width: 0 1.5px 1.5px 0; border-radius: 0 0 5px; }
+    .face-tracking-box .bracket:nth-child(5) { bottom: -1px; left: -1px; border-width: 0 0 1.5px 1.5px; border-radius: 0 0 0 5px; }
+    .face-model-state { color: #aaf4de !important; }
+    .face-model-state.is-demo { color: #ffd7a0 !important; }
     @media (prefers-reduced-motion: reduce) {
       .anim-scan-line { animation: none !important; }
+      .live-dot, .face-tracking-box { transition: none !important; }
     }
   </style>
 </head>
@@ -53,16 +73,20 @@
     <!-- 区块二：实时摄像头取景框 + 面部网格线框 -->
     <main class="px-page-margin py-gutter-md flex flex-col gap-gutter-lg">
       <!-- 实时摄像头取景框（浅灰蓝底 + 白色线框与文字） -->
-      <section aria-label="实时摄像头面部定位" class="relative rounded-xl overflow-hidden bg-gradient-to-b from-light-secondary/85 via-light-secondary/90 to-light-secondary shadow-lg border border-light-outline-variant/50 aspect-[4/5]">
+      <section id="camera-stage" aria-label="实时摄像头面部定位" class="camera-stage relative rounded-xl overflow-hidden bg-gradient-to-b from-light-secondary/85 via-light-secondary/90 to-light-secondary shadow-lg border border-light-outline-variant/50 aspect-[4/5]">
         <!-- 真实摄像头视频流（支持前置摄像头时自动显示） -->
         <video id="camera-video" autoplay playsinline muted hidden class="absolute inset-0 w-full h-full object-cover scale-x-[-1]"></video>
 
         <!-- 顶部状态透明磨砂胶囊 -->
         <div class="absolute top-gutter-md left-gutter-md right-gutter-md z-20 flex items-center justify-between gap-gutter-sm">
-          <span id="cam-status-pill" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-hud-glass/35 backdrop-blur-md border border-light-on-primary/30 text-light-on-primary font-label text-label-sm">
-            <span class="w-2 h-2 rounded-full bg-light-on-primary"></span>
-            <span id="cam-status-text" data-design-text-token="label-sm">实时识别 · 演示线框</span>
+          <span id="cam-status-pill" class="inline-flex min-w-0 items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-hud-glass/35 backdrop-blur-md border border-light-on-primary/30 text-light-on-primary font-label text-label-sm">
+            <span id="cam-live-dot" class="live-dot" aria-hidden="true"></span>
+            <span id="cam-status-text" role="status" aria-live="polite" data-design-text-token="label-sm" class="cam-status-text">等待启动本机实时定位</span>
           </span>
+          <button id="camera-start-btn" type="button" disabled class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-hud-glass/70 hover:bg-hud-glass/85 disabled:opacity-60 backdrop-blur-md border border-light-on-primary/35 text-light-on-primary font-label text-label-sm shadow-md transition-colors duration-state-change">
+            <span id="camera-start-icon" class="material-symbols-outlined text-label-sm">hourglass_top</span>
+            <span id="camera-start-label">载入模型中</span>
+          </button>
         </div>
 
         <!-- 四角取景框线 -->
@@ -76,7 +100,7 @@
         </div>
 
         <!-- 面部轮廓与五官定位网格 SVG（对标用户参考图） -->
-        <div class="absolute inset-0 z-10 flex items-center justify-center pointer-events-none px-12 pb-6">
+        <div id="demo-face-guide" class="absolute inset-0 z-10 flex items-center justify-center pointer-events-none px-12 pb-6">
           <svg viewBox="0 0 220 280" class="w-full max-w-[220px] h-auto text-light-on-primary/85 drop-shadow-sm" fill="none">
             <!-- 头部外轮廓 -->
             <path d="M110 22 C152 22, 180 54, 180 108 C180 166, 152 226, 110 242 C68 226, 40 166, 40 108 C40 54, 68 22, 110 22 Z" stroke="currentColor" stroke-width="1.4" />
@@ -101,13 +125,20 @@
           </svg>
         </div>
 
+        <!-- 实时画布只绘制本机检测到的面部关键点，不使用静态五官占位冒充识别。 -->
+        <canvas id="face-tracking-canvas" class="face-tracking-canvas" aria-hidden="true"></canvas>
+        <div id="face-tracking-box" class="face-tracking-box" aria-hidden="true">
+          <span id="face-track-label" class="face-track-label">TRACKING · 0 PTS</span>
+          <i class="bracket"></i><i class="bracket"></i><i class="bracket"></i><i class="bracket"></i>
+        </div>
+
         <!-- 底部透明磨砂提示条 -->
         <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md z-20 px-gutter-md py-gutter-sm rounded-lg bg-hud-glass/60 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary flex items-center justify-between gap-gutter-sm">
           <div class="flex flex-col gap-0.5">
             <span id="guide-title" data-design-text-token="label-lg" class="font-label text-label-lg">请正对前置镜头</span>
             <span id="guide-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/85">本地实时处理，画面不会上传云端</span>
           </div>
-          <span class="material-symbols-outlined text-headline-md text-light-inverse-primary shrink-0">center_focus_strong</span>
+          <span id="cam-focus-icon" class="material-symbols-outlined text-headline-md text-light-inverse-primary shrink-0">center_focus_strong</span>
         </div>
       </section>
 
@@ -120,7 +151,7 @@
             </span>
             <div class="flex flex-col gap-0.5">
               <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">实时摄像头取景</h2>
-              <p id="cam-detail-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">支持直接调用前置摄像头，未授权时展示演示线框</p>
+              <p id="cam-detail-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">授权前置摄像头后，本机实时定位面部关键点并绘制动态引导线</p>
             </div>
           </div>
         </div>
@@ -132,7 +163,7 @@
             </span>
             <div class="flex flex-col gap-0.5">
               <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">当前模型状态</h2>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">五官与轮廓网格已就绪，可直接生成妆容建议</p>
+              <p id="face-model-state" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">载入本机人脸关键点模型中；无检测结果时不会显示实时追踪</p>
             </div>
           </div>
         </div>
@@ -151,29 +182,375 @@
     </div>
   </div>
 
-  <script>
-    (function () {
-      var videoEl = document.getElementById('camera-video');
-      var statusText = document.getElementById('cam-status-text');
-      var guideTitle = document.getElementById('guide-title');
-      var camDesc = document.getElementById('cam-detail-desc');
+  <script type="module">
+    const LANDMARKER_VERSION = '0.10.22-rc.20250304';
+    const FACE_OVAL = [10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109,10];
+    const LEFT_EYE = [33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246,33];
+    const RIGHT_EYE = [263,249,390,373,374,380,381,382,362,398,384,385,386,387,388,466,263];
+    const LEFT_BROW = [70,63,105,66,107];
+    const RIGHT_BROW = [336,296,334,293,300];
+    const NOSE = [168,6,197,195,5,4,1,19,94,2,98];
+    const LIPS_OUTER = [61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146,61];
+    const LIPS_INNER = [78,191,80,81,82,13,312,311,310,415,308,324,318,402,317,14,87,178,88,95,78];
+    const TRIANGLES = [[10,33,1],[10,1,263],[33,133,1],[1,362,263],[133,1,61],[1,362,291],[61,1,13],[1,291,13],[61,13,17],[13,291,17],[33,105,1],[1,334,263],[105,1,133],[1,334,362],[61,17,146],[291,17,375]];
+    const HIGHLIGHT_POINTS = [33,133,159,362,263,386,1,61,13,291,152];
+    const video = document.getElementById('camera-video');
+    const stage = document.getElementById('camera-stage');
+    const canvas = document.getElementById('face-tracking-canvas');
+    const context = canvas.getContext('2d');
+    const box = document.getElementById('face-tracking-box');
+    const trackLabel = document.getElementById('face-track-label');
+    const status = document.getElementById('cam-status-text');
+    const liveDot = document.getElementById('cam-live-dot');
+    const guideTitle = document.getElementById('guide-title');
+    const guideSub = document.getElementById('guide-sub');
+    const cameraDescription = document.getElementById('cam-detail-desc');
+    const modelState = document.getElementById('face-model-state');
+    const demoGuide = document.getElementById('demo-face-guide');
+    const cameraStartButton = document.getElementById('camera-start-btn');
+    const cameraStartLabel = document.getElementById('camera-start-label');
+    const cameraStartIcon = document.getElementById('camera-start-icon');
+    const cameraUri = new URLSearchParams(location.search);
+    const cameraState = {
+      stream: null,
+      landmarker: null,
+      animationFrame: 0,
+      lastInference: 0,
+      lastStatus: '',
+      detected: false,
+      detectionAt: 0,
+      dead: false,
+    };
 
-      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false })
-          .then(function (stream) {
-            if (videoEl) {
-              videoEl.srcObject = stream;
-              videoEl.hidden = false;
-            }
-            if (statusText) statusText.textContent = '前置摄像头 · 实时追踪中';
-            if (guideTitle) guideTitle.textContent = '面部网格已实时对齐';
-            if (camDesc) camDesc.textContent = '已连接前置摄像头，五官特征点实时追踪中';
-          })
-          .catch(function () {
-            // 浏览器无摄像头或未授权时保持演示线框模式
-          });
+    function setStatus(message, tracked = false, demo = false) {
+      if (cameraState.lastStatus !== message) {
+        cameraState.lastStatus = message;
+        status.textContent = message;
       }
-    })();
+      liveDot.classList.toggle('is-tracking', tracked);
+      liveDot.classList.toggle('is-error', demo);
+      modelState.classList.toggle('is-demo', demo);
+    }
+
+    function resizeCanvas(width, height) {
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      const pixelWidth = Math.round(width * pixelRatio);
+      const pixelHeight = Math.round(height * pixelRatio);
+      if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+        canvas.width = pixelWidth;
+        canvas.height = pixelHeight;
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+      }
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    }
+
+    function mapPoint(point, stageWidth, stageHeight, sourceWidth, sourceHeight) {
+      const scale = Math.max(stageWidth / sourceWidth, stageHeight / sourceHeight);
+      const offsetX = (stageWidth - sourceWidth * scale) / 2;
+      const offsetY = (stageHeight - sourceHeight * scale) / 2;
+      return [stageWidth - (point.x * sourceWidth * scale + offsetX), point.y * sourceHeight * scale + offsetY];
+    }
+
+    function drawPath(points, indices, map, close = false) {
+      const first = points[indices[0]];
+      if (!first) return;
+      context.beginPath();
+      const start = map(first);
+      context.moveTo(start[0], start[1]);
+      for (let index = 1; index < indices.length; index += 1) {
+        const point = points[indices[index]];
+        if (point) {
+          const mapped = map(point);
+          context.lineTo(mapped[0], mapped[1]);
+        }
+      }
+      if (close) context.closePath();
+      context.stroke();
+    }
+
+    function clearTracking() {
+      const bounds = stage.getBoundingClientRect();
+      resizeCanvas(bounds.width, bounds.height);
+      context.clearRect(0, 0, bounds.width, bounds.height);
+      box.classList.remove('is-visible');
+    }
+
+    function drawFaceLandmarks(points) {
+      const bounds = stage.getBoundingClientRect();
+      const sourceWidth = video.videoWidth;
+      const sourceHeight = video.videoHeight;
+      if (!sourceWidth || !sourceHeight || !points || points.length < 300) return false;
+
+      resizeCanvas(bounds.width, bounds.height);
+      context.clearRect(0, 0, bounds.width, bounds.height);
+      const map = (point) => mapPoint(point, bounds.width, bounds.height, sourceWidth, sourceHeight);
+      const facePoints = [];
+      for (const point of points) {
+        const mapped = map(point);
+        facePoints.push(mapped);
+      }
+
+      context.lineCap = 'round';
+      context.lineJoin = 'round';
+      context.lineWidth = 0.8;
+      context.strokeStyle = 'rgba(130, 226, 244, .26)';
+      context.shadowBlur = 0;
+      TRIANGLES.forEach((triangle) => drawPath(points, triangle, map, true));
+
+      context.lineWidth = 1.45;
+      context.strokeStyle = 'rgba(161, 255, 225, .94)';
+      context.shadowColor = 'rgba(89, 242, 189, .76)';
+      context.shadowBlur = 7;
+      [FACE_OVAL, LEFT_EYE, RIGHT_EYE, LIPS_OUTER].forEach((line) => drawPath(points, line, map, false));
+
+      context.lineWidth = 1.1;
+      context.strokeStyle = 'rgba(190, 218, 255, .87)';
+      context.shadowColor = 'rgba(138, 201, 255, .54)';
+      context.shadowBlur = 5;
+      [LEFT_BROW, RIGHT_BROW, NOSE, LIPS_INNER].forEach((line) => drawPath(points, line, map, false));
+
+      const pulse = 2.25 + (Math.sin(performance.now() / 105) + 1) * 0.65;
+      context.fillStyle = '#c8ffe9';
+      context.shadowColor = 'rgba(89, 242, 189, .94)';
+      context.shadowBlur = 9;
+      HIGHLIGHT_POINTS.forEach((index) => {
+        const point = points[index];
+        if (!point) return;
+        const mapped = map(point);
+        context.beginPath();
+        context.arc(mapped[0], mapped[1], pulse, 0, Math.PI * 2);
+        context.fill();
+      });
+      context.shadowBlur = 0;
+
+      const xs = facePoints.map((point) => point[0]);
+      const ys = facePoints.map((point) => point[1]);
+      const padX = Math.max(9, (Math.max(...xs) - Math.min(...xs)) * 0.055);
+      const padY = Math.max(11, (Math.max(...ys) - Math.min(...ys)) * 0.045);
+      const left = Math.max(8, Math.min(...xs) - padX);
+      const top = Math.max(36, Math.min(...ys) - padY);
+      const right = Math.min(bounds.width - 8, Math.max(...xs) + padX);
+      const bottom = Math.min(bounds.height - 64, Math.max(...ys) + padY);
+      box.style.left = `${left}px`;
+      box.style.top = `${top}px`;
+      box.style.width = `${Math.max(30, right - left)}px`;
+      box.style.height = `${Math.max(48, bottom - top)}px`;
+      box.classList.add('is-visible');
+      trackLabel.textContent = `LIVE TRACKING · ${points.length} PTS`;
+      return true;
+    }
+
+    function renderFrame(now) {
+      if (cameraState.dead) return;
+      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && cameraState.landmarker && now - cameraState.lastInference >= 42) {
+        cameraState.lastInference = now;
+        try {
+          const result = cameraState.landmarker.detectForVideo(video, now);
+          const points = result.faceLandmarks && result.faceLandmarks[0];
+          if (points && drawFaceLandmarks(points)) {
+            cameraState.detected = true;
+            cameraState.detectionAt = now;
+            setStatus(`实时追踪中 · ${points.length} 个关键点`, true);
+            guideTitle.textContent = '面部轮廓与五官已实时对齐';
+            guideSub.textContent = '引导线随头部转动和表情变化同步移动';
+            cameraDescription.textContent = '本机持续跟踪面部关键点，轮廓、眼眉、鼻部与唇线会随面部变化实时更新';
+            modelState.textContent = `实时定位中 · ${points.length} 个关键点 · 本机处理`;
+          } else {
+            if (now - cameraState.detectionAt > 180) {
+              clearTracking();
+              setStatus('寻找面部中 · 请正对镜头', false);
+              guideTitle.textContent = '请将面部放入取景框';
+              guideSub.textContent = '关键点会在本机定位后实时跟随';
+              modelState.textContent = '模型已就绪 · 正在寻找面部';
+            }
+          }
+        } catch (error) {
+          clearTracking();
+          setStatus('实时识别暂时中断，请调整姿势重试', false, true);
+          guideTitle.textContent = '检测暂时中断';
+          guideSub.textContent = '实时追踪未工作，可调整位置后继续';
+          modelState.textContent = '关键点检测中断 · 当前未显示实时引导线';
+        }
+      }
+      cameraState.animationFrame = requestAnimationFrame(renderFrame);
+    }
+
+    async function startCamera() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showDemoFallback('当前浏览器不支持摄像头 · 演示线框');
+        guideTitle.textContent = '此浏览器无法开启摄像头';
+        guideSub.textContent = '请改用支持摄像头的浏览器查看实时追踪';
+        modelState.textContent = '模型可用 · 当前浏览器不支持摄像头';
+        cameraStartLabel.textContent = '摄像头不可用';
+        cameraStartIcon.textContent = 'videocam_off';
+        cameraStartButton.disabled = true;
+        return;
+      }
+      cameraState.dead = false;
+      cameraStartButton.disabled = true;
+      cameraStartLabel.textContent = '连接摄像头';
+      cameraStartIcon.textContent = 'videocam';
+      setStatus('正在连接前置摄像头');
+      guideTitle.textContent = '等待摄像头开启';
+      guideSub.textContent = '当前为静态示意线框，实时检测还未开始';
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 960 } },
+          audio: false,
+        });
+        if (cameraState.dead) {
+          stream.getTracks().forEach((track) => track.stop());
+          return;
+        }
+        cameraState.stream = stream;
+        video.srcObject = stream;
+        video.hidden = false;
+        await video.play();
+        demoGuide.hidden = true;
+        cameraStartButton.hidden = true;
+        setStatus('摄像头已开启 · 等待面部定位');
+        guideTitle.textContent = '正在寻找面部';
+        guideSub.textContent = '引导线只会在定位到真实关键点后显示';
+        cameraDescription.textContent = '摄像画面留在本机；检测到人脸后，面部引导线将实时跟随';
+        modelState.textContent = '模型就绪 · 等待视频画面';
+        requestAnimationFrame(renderFrame);
+      } catch (error) {
+        console.warn('Camera is unavailable', error);
+        if (cameraState.stream) cameraState.stream.getTracks().forEach((track) => track.stop());
+        cameraState.stream = null;
+        video.srcObject = null;
+        video.hidden = true;
+        demoGuide.hidden = false;
+        clearTracking();
+        const message = error && error.name === 'NotAllowedError'
+          ? '摄像头权限未开启 · 演示线框'
+          : error && error.name === 'NotFoundError'
+            ? '没有找到摄像头 · 演示线框'
+            : error && error.name === 'NotReadableError'
+              ? '摄像头暂不可用 · 演示线框'
+              : '摄像头连接失败 · 演示线框';
+        setStatus(message, false, true);
+        guideTitle.textContent = error && error.name === 'NotReadableError' ? '摄像头被占用或系统暂不可用' : '尚未进行实时追踪';
+        guideSub.textContent = '静态线框不代表真实检测；允许摄像头后可重试';
+        cameraDescription.textContent = '当前只显示标注清楚的演示线框，动态引导线需要摄像头正常工作';
+        modelState.textContent = '关键点模型已就绪 · 摄像头连接失败';
+        cameraStartLabel.textContent = '重试追踪';
+        cameraStartIcon.textContent = 'refresh';
+        cameraStartButton.hidden = false;
+        cameraStartButton.disabled = false;
+      }
+    }
+
+    async function showDemoFallback(message) {
+      cameraState.dead = true;
+      if (cameraState.stream) cameraState.stream.getTracks().forEach((track) => track.stop());
+      cameraState.stream = null;
+      video.srcObject = null;
+      video.hidden = true;
+      clearTracking();
+      demoGuide.hidden = false;
+      setStatus(message, false, true);
+      guideTitle.textContent = '演示线框 · 未进行实时追踪';
+      guideSub.textContent = '请开启摄像头，才会显示随面部变化移动的引导线';
+      cameraDescription.textContent = '当前为静态演示线框，尚未读取摄像头画面或检测面部';
+      modelState.textContent = '演示状态 · 无实时关键点检测';
+      cameraStartButton.hidden = false;
+      cameraStartButton.disabled = false;
+      cameraStartLabel.textContent = '开始追踪';
+      cameraStartIcon.textContent = 'center_focus_strong';
+    }
+
+    async function initializeLiveTracking() {
+      try {
+        setStatus('正在载入本机关键点模型');
+        guideTitle.textContent = '正在载入关键点模型';
+        guideSub.textContent = '当前为静态示意线框，启动后才会随面部移动';
+        modelState.textContent = '载入视觉模型和面部特征点映射中';
+        const { FaceLandmarker, FilesetResolver } = await import(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${LANDMARKER_VERSION}/+esm`);
+        const vision = await FilesetResolver.forVisionTasks(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${LANDMARKER_VERSION}/wasm`);
+        try {
+          cameraState.landmarker = await FaceLandmarker.createFromOptions(vision, {
+            baseOptions: {
+              modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
+              delegate: 'GPU',
+            },
+            runningMode: 'VIDEO',
+            numFaces: 1,
+            minFaceDetectionConfidence: 0.58,
+            minFacePresenceConfidence: 0.58,
+            minTrackingConfidence: 0.58,
+            outputFaceBlendshapes: false,
+            outputFacialTransformationMatrixes: false,
+          });
+        } catch {
+          cameraState.landmarker = await FaceLandmarker.createFromOptions(vision, {
+            baseOptions: {
+              modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
+              delegate: 'CPU',
+            },
+            runningMode: 'VIDEO',
+            numFaces: 1,
+            minFaceDetectionConfidence: 0.58,
+            minFacePresenceConfidence: 0.58,
+            minTrackingConfidence: 0.58,
+          });
+        }
+
+        modelState.textContent = '模型已就绪 · 等你启动实时追踪';
+        setStatus('模型已就绪 · 等你启动实时追踪');
+        guideTitle.textContent = '模型已就绪，等待启动';
+        guideSub.textContent = '当前为示意线框 · 启动后随真实关键点移动';
+        cameraStartButton.hidden = false;
+        cameraStartButton.disabled = false;
+        cameraStartLabel.textContent = '开始追踪';
+        cameraStartIcon.textContent = 'center_focus_strong';
+      } catch (error) {
+        console.warn('Live face tracking is unavailable', error);
+        const denied = error && (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError');
+        await showDemoFallback(denied ? '未获摄像头权限 · 演示线框' : '实时追踪不可用 · 演示线框');
+        cameraStartLabel.textContent = '重试载入';
+        cameraStartIcon.textContent = 'refresh';
+        cameraDescription.textContent = denied
+          ? '摄像头权限未开启；当前只显示静态演示线框，不代表面部已被实时识别'
+          : '摄像头或本机模型当前不可用；静态线框不代表实时识别结果';
+      }
+    }
+
+    function stopLiveTracking() {
+      cameraState.dead = true;
+      if (cameraState.animationFrame) cancelAnimationFrame(cameraState.animationFrame);
+      if (cameraState.landmarker) cameraState.landmarker.close();
+      if (cameraState.stream) cameraState.stream.getTracks().forEach((track) => track.stop());
+      cameraState.stream = null;
+      video.srcObject = null;
+    }
+
+    window.addEventListener('pagehide', stopLiveTracking, { once: true });
+    window.addEventListener('beforeunload', stopLiveTracking, { once: true });
+    window.addEventListener('resize', clearTracking, { passive: true });
+    cameraStartButton.addEventListener('click', () => {
+      if (cameraState.landmarker) startCamera();
+      else initializeLiveTracking();
+    });
+
+    const resultLink = document.querySelector('a[href*="P05_AI_Result.html"]');
+    resultLink?.addEventListener('click', (event) => {
+      event.preventDefault();
+      stopLiveTracking();
+      const query = new URLSearchParams(location.search);
+      query.set('photo', cameraState.detected ? '1' : '0');
+      location.href = new URL(`../p05-ai-result/P05_AI_Result.html?${query.toString()}`, location.href).href;
+    });
+
+    const selected = cameraUri.get('skipCamera') === '1';
+    if (selected) {
+      await showDemoFallback('跳过实时追踪 · 演示线框');
+      guideTitle.textContent = '已跳过摄像头';
+      guideSub.textContent = '继续查看按场景与妆感生成的演示建议';
+    } else {
+      await initializeLiveTracking();
+    }
   </script>
 </body>
 </html>
