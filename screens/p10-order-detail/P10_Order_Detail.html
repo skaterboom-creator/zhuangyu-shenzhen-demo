@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P10 预约成功与订单详情 · 妆遇深圳</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: "Instrument Sans", "Noto Sans SC", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface-bright text-light-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface-bright flex flex-col relative pb-28">
+
+    <!-- 区块一：日系暖杏云雾渐变结果状态头 -->
+    <header class="relative bg-gradient-to-b from-hero-top to-hero-mid px-page-margin pt-gutter-lg pb-14 text-light-on-primary flex flex-col gap-gutter-md">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <div class="absolute -top-6 -left-8 w-44 h-24 rounded-full bg-light-surface-container-lowest/20 blur-2xl"></div>
+        <div class="absolute top-4 right-2 w-36 h-20 rounded-full bg-light-inverse-primary/25 blur-2xl"></div>
+        <div class="absolute bottom-1 left-1/3 w-48 h-16 rounded-full bg-light-surface-container-lowest/10 blur-xl"></div>
+      </div>
+      <div class="relative z-10 flex items-center justify-between">
+        <a href="../p13-orders/P13_Orders.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-sm">arrow_back</span>
+          <span data-design-text-token="label-sm">订单列表</span>
+        </a>
+        <button id="toggle-status-btn" type="button" class="px-gutter-sm py-0.5 rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 font-label text-label-sm text-light-on-primary">切换待确认态</button>
+      </div>
+
+      <div class="relative z-10 flex items-center gap-gutter-md pt-gutter-xs">
+        <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-hud-glass/50 backdrop-blur-md border border-light-on-primary/25">
+          <span id="status-icon" class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+        </span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="status-title" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">演示预约成功</h1>
+          <p id="status-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary">此为演示结果，不会产生真实订单或扣款</p>
+        </div>
+      </div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b from-transparent to-light-surface-bright"></div>
+    </header>
+
+    <!-- 区块二：暖白留白区 · 订单明细与操作 -->
+    <main class="px-page-margin py-section flex flex-col gap-gutter-lg">
+      <section class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">虚构订单编号</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">DEMO-20261222-0841</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">服务项目</span>
+          <span id="order-svc" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">柔雾约会快妆</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">化妆师</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">林知夏</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">预约时间</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">2026-12-22 18:30</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">服务地点</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">南山区科技园南区 · 光影工作室</span>
+        </div>
+        <div class="flex items-center justify-between border-t border-light-outline-variant pt-gutter-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">演示金额</span>
+          <span id="order-amt" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">¥268</span>
+        </div>
+      </section>
+
+      <!-- 到店提示 / 待确认说明 -->
+      <section class="p-gutter-md rounded-xl bg-light-surface-container flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">注意事项与到店指引</h2>
+        <p id="order-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">建议提前 10 分钟到达，保持面部基础保湿即可；如需取消或联系客服，可点击下方演示按钮。</p>
+      </section>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="cancel-demo-btn" type="button" class="flex-1 py-gutter-sm rounded-md border border-light-outline-variant text-light-on-surface font-label text-label-sm">取消演示预约</button>
+        <button id="support-demo-btn" type="button" class="flex-1 py-gutter-sm rounded-md border border-light-outline-variant text-light-on-surface font-label text-label-sm">联系客服（示意）</button>
+      </div>
+    </main>
+
+    <!-- 轻量提示 -->
+    <div id="toast" hidden class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-gutter-lg py-gutter-sm rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-sm shadow-md whitespace-nowrap"></div>
+
+    <!-- 固定底部按钮 -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-light-surface-container-lowest/90 backdrop-blur-md border-t border-light-outline-variant/60 px-page-margin py-gutter-md flex items-center gap-gutter-md shadow-lg">
+      <a href="../p13-orders/P13_Orders.html" class="flex-1 py-gutter-sm rounded-md border border-light-outline-variant text-light-on-surface font-label text-label-lg text-center">
+        <span data-design-text-token="label-lg">查看演示订单</span>
+      </a>
+      <a href="../p01-home/P01_Home.html" class="flex-1 py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg text-center">
+        <span data-design-text-token="label-lg">返回首页</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var isPending = window.location.search.indexOf('pending=1') !== -1;
+      var toast = document.getElementById('toast');
+
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.hidden = false;
+        setTimeout(function () { toast.hidden = true; }, 2000);
+      }
+
+      function renderStatus() {
+        document.getElementById('status-icon').textContent = isPending ? 'hourglass_top' : 'check_circle';
+        document.getElementById('status-title').textContent = isPending ? '等待化妆师确认' : '演示预约成功';
+        document.getElementById('status-sub').textContent = isPending
+          ? '复杂妆造需求已提交（演示数据），预计由化妆师确认档期后生效'
+          : '此为演示结果，不会产生真实订单或扣款';
+        document.getElementById('order-svc').textContent = isPending ? '二次元 COS 角色全妆' : '柔雾约会快妆';
+        document.getElementById('order-amt').textContent = isPending ? '¥358' : '¥268';
+        document.getElementById('toggle-status-btn').textContent = isPending ? '切换成功态' : '切换待确认态';
+      }
+      renderStatus();
+
+      document.getElementById('toggle-status-btn')?.addEventListener('click', function () {
+        isPending = !isPending;
+        renderStatus();
+      });
+      document.getElementById('cancel-demo-btn')?.addEventListener('click', function () {
+        showToast('演示提示：不会触发真实退款，可在订单列表查看');
+      });
+      document.getElementById('support-demo-btn')?.addEventListener('click', function () {
+        showToast('演示客服入口：工作日 09:00-21:00');
+      });
+    })();
+  </script>
+</body>
+</html>

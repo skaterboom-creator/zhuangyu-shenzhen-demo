@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chip — 妆遇深圳 · AI 美妆师平台设计系统</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } body { font-family: "Instrument Sans", "Noto Sans SC", sans-serif; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface p-gutter-xl max-w-5xl mx-auto">
+
+  <header class="mb-section">
+    <h1 class="font-headline text-headline-lg mb-gutter-sm">Chip</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant">
+      用于妆型筛选、服务方式标签（到店 / 上门 / 自助空间）与演示数据标识。
+    </p>
+  </header>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-xs">action &amp; filter</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-gutter-lg">
+      用于找妆列表筛选与 AI 场景偏好选择，选中态同时使用底色、边框与文字强调。
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: chip-action -->
+      <button
+        data-component-id="chip-action"
+        data-component-type="chip"
+        data-component-variant="action"
+        type="button"
+        class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change hover:border-light-primary"
+      >
+        <span data-design-text-token="label-sm">日常快妆</span>
+      </button>
+
+      <!-- COMPONENT: chip-filter-selected -->
+      <button
+        data-component-id="chip-filter-selected"
+        data-component-type="chip"
+        data-component-variant="filter"
+        aria-pressed="true"
+        type="button"
+        class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary border border-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change"
+      >
+        <span data-design-text-token="label-sm">可约今天</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-xs">input</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-gutter-lg">
+      展示当前已应用的筛选条件，支持一键清除。
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: chip-input -->
+      <span
+        data-component-id="chip-input"
+        data-component-type="chip"
+        data-component-variant="input"
+        class="inline-flex items-center gap-gutter-xs pl-gutter-md pr-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm"
+      >
+        <span data-design-text-token="label-sm">南山区</span>
+        <button type="button" aria-label="移除南山区" class="inline-flex items-center justify-center rounded-full hover:bg-light-surface-container-lowest p-gutter-xs">
+          <span class="material-symbols-outlined text-label-sm">close</span>
+        </button>
+      </span>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-xs">with-icon</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-gutter-lg">
+      用于城市定位选择器、演示数据标识与带图标的快捷分类。
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: chip-with-icon -->
+      <button
+        data-component-id="chip-with-icon"
+        data-component-type="chip"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change hover:border-light-primary"
+      >
+        <span aria-hidden="true" class="material-symbols-outlined text-label-sm text-light-primary">location_on</span>
+        <span data-design-text-token="label-sm">深圳 · 全城</span>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>

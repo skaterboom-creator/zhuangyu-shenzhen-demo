@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P03 AI 选妆开始 · 妆遇深圳</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: "Instrument Sans", "Noto Sans SC", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface-bright text-light-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface-bright flex flex-col relative pb-28">
+
+    <!-- 区块一：日系暖杏云雾渐变步骤头 -->
+    <header class="relative bg-gradient-to-b from-hero-top to-hero-mid px-page-margin pt-gutter-lg pb-14 text-light-on-primary flex flex-col gap-gutter-md">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <div class="absolute -top-6 -left-8 w-44 h-24 rounded-full bg-light-surface-container-lowest/20 blur-2xl"></div>
+        <div class="absolute top-4 right-2 w-36 h-20 rounded-full bg-light-inverse-primary/25 blur-2xl"></div>
+        <div class="absolute bottom-6 left-1/3 w-48 h-16 rounded-full bg-light-surface-container-lowest/15 blur-xl"></div>
+      </div>
+      <div class="relative z-10 flex items-center justify-between">
+        <a href="../p01-home/P01_Home.html" aria-label="返回首页" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-sm">arrow_back</span>
+          <span data-design-text-token="label-sm">返回</span>
+        </a>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 tabular-nums">1 / 2</span>
+      </div>
+      <div class="relative z-10 flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-primary">选择今天的需求</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary">选好场景与妆感，生成你的演示妆容方案</p>
+      </div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b from-transparent to-light-surface-bright"></div>
+    </header>
+
+    <!-- 区块二：冷冰白留白表单区 -->
+    <main class="px-page-margin py-section flex flex-col gap-gutter-xl">
+      <!-- 1. 场景单选 -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">1. 今天要去什么场合</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-sm bg-light-primary-container text-light-on-primary">必选</span>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" data-scene="日常" class="scene-btn py-gutter-sm px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">日常</button>
+          <button type="button" data-scene="约会" class="scene-btn py-gutter-sm px-gutter-sm rounded-md border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">约会</button>
+          <button type="button" data-scene="面试" class="scene-btn py-gutter-sm px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">面试</button>
+          <button type="button" data-scene="婚礼" data-complex="true" class="scene-btn py-gutter-sm px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">婚礼</button>
+          <button type="button" data-scene="宴会" class="scene-btn py-gutter-sm px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">宴会</button>
+          <button type="button" data-scene="拍摄" class="scene-btn py-gutter-sm px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">拍摄</button>
+          <button type="button" data-scene="舞台" class="scene-btn py-gutter-sm px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">舞台</button>
+          <button type="button" data-scene="主题活动" data-complex="true" class="scene-btn py-gutter-sm px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">主题活动</button>
+          <button type="button" data-scene="其他" class="scene-btn py-gutter-sm px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">其他</button>
+        </div>
+        <p id="scene-error" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-light-error">请先选择一个场合再继续</p>
+      </section>
+
+      <!-- 条件展开：婚礼或复杂主题额外信息 -->
+      <section id="complex-fields" hidden class="p-gutter-md rounded-xl bg-light-surface-container flex flex-col gap-gutter-sm border border-light-outline-variant">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">婚礼 / 主题活动补充信息（演示）</span>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="people-count" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">化妆人数</label>
+            <select id="people-count" class="rounded-md border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm">
+              <option>1 人</option>
+              <option>2-3 人（含伴娘/同伴）</option>
+              <option>4 人以上团队</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="finish-time" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">最晚完成时间</label>
+            <input id="finish-time" type="text" value="上午 09:30 前" class="rounded-md border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 妆感偏好 -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. 喜欢的妆感</h2>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" class="finish-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">清透</button>
+          <button type="button" class="finish-btn px-gutter-md py-gutter-xs rounded-full border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">自然上镜</button>
+          <button type="button" class="finish-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">精致</button>
+          <button type="button" class="finish-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">浓郁</button>
+          <button type="button" class="finish-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">角色还原</button>
+        </div>
+      </section>
+
+      <!-- 3. 时间与预算 -->
+      <section class="grid grid-cols-2 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">3. 预计时间</h2>
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" class="time-btn text-left px-gutter-md py-gutter-xs rounded-md border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">今天晚上</button>
+            <button type="button" class="time-btn text-left px-gutter-md py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">指定日期</button>
+            <button type="button" class="time-btn text-left px-gutter-md py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">还未确定</button>
+          </div>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">4. 预算范围</h2>
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" class="budget-btn text-left px-gutter-md py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">轻负担（演示）</button>
+            <button type="button" class="budget-btn text-left px-gutter-md py-gutter-xs rounded-md border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">标准（演示）</button>
+            <button type="button" class="budget-btn text-left px-gutter-md py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">按风格询价</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 服务区域 -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">5. 深圳服务区域</h2>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" class="area-btn px-gutter-md py-gutter-xs rounded-full border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">深圳 · 全城</button>
+          <button type="button" class="area-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">南山区</button>
+          <button type="button" class="area-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">福田区</button>
+          <button type="button" class="area-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">罗湖/宝安</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 固定底部操作栏 -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-light-surface-container-lowest/90 backdrop-blur-md border-t border-light-outline-variant/60 px-page-margin py-gutter-md flex items-center gap-gutter-md shadow-lg">
+      <a href="../p02-categories/P02_Categories.html" class="px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant text-light-on-surface font-label text-label-sm shrink-0">
+        <span data-design-text-token="label-sm">直接看妆型</span>
+      </a>
+      <a id="continue-btn" href="../p04-selfie-guide/P04_Selfie_Guide.html" class="flex-1 py-gutter-sm px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm">
+        <span data-design-text-token="label-lg">继续下一步</span>
+        <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var selectedScene = '约会';
+      var complexFields = document.getElementById('complex-fields');
+      var sceneError = document.getElementById('scene-error');
+
+      function bindSingleGroup(selector) {
+        var btns = document.querySelectorAll(selector);
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            btns.forEach(function (b) {
+              b.className = b.className
+                .replace('border-light-primary bg-light-secondary-container text-light-on-secondary-container', 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface');
+            });
+            btn.className = btn.className
+              .replace('border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface', 'border-light-primary bg-light-secondary-container text-light-on-secondary-container');
+          });
+        });
+      }
+
+      bindSingleGroup('.finish-btn');
+      bindSingleGroup('.time-btn');
+      bindSingleGroup('.budget-btn');
+      bindSingleGroup('.area-btn');
+
+      document.querySelectorAll('.scene-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.scene-btn').forEach(function (b) {
+            b.className = 'scene-btn py-gutter-sm px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm';
+          });
+          btn.className = 'scene-btn py-gutter-sm px-gutter-sm rounded-md border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm';
+          selectedScene = btn.getAttribute('data-scene');
+          if (sceneError) sceneError.hidden = true;
+          if (complexFields) complexFields.hidden = btn.getAttribute('data-complex') !== 'true';
+        });
+      });
+
+      document.getElementById('continue-btn')?.addEventListener('click', function (e) {
+        if (!selectedScene) {
+          e.preventDefault();
+          if (sceneError) sceneError.hidden = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

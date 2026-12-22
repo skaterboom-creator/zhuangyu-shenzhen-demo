@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P11 附近门店与自助空间 · 妆遇深圳</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: "Instrument Sans", "Noto Sans SC", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface-bright text-light-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface-bright flex flex-col relative pb-24">
+
+    <!-- 区块一：日系暖杏云雾渐变头部 + 到店/自助双商品切换 -->
+    <header class="relative bg-gradient-to-b from-hero-top to-hero-mid px-page-margin pt-gutter-lg pb-14 text-light-on-primary flex flex-col gap-gutter-md">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <div class="absolute -top-6 -left-8 w-44 h-24 rounded-full bg-light-surface-container-lowest/20 blur-2xl"></div>
+        <div class="absolute top-4 right-2 w-36 h-20 rounded-full bg-light-inverse-primary/25 blur-2xl"></div>
+        <div class="absolute bottom-6 left-1/3 w-48 h-16 rounded-full bg-light-surface-container-lowest/15 blur-xl"></div>
+      </div>
+      <div class="relative z-10 flex items-center justify-between">
+        <a href="../p01-home/P01_Home.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-sm">arrow_back</span>
+          <span data-design-text-token="label-sm">返回</span>
+        </a>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/45 border border-light-on-primary/25">深圳 · 手动选区</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">附近门店与自助空间</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/90">自助镜位与化妆师到店服务分开计价，均由同一平台承接</p>
+      </div>
+
+      <!-- 服务类型切换 -->
+      <div class="relative z-10 grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-lg bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25">
+        <button id="tab-self" type="button" class="space-tab py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">自助化妆位</button>
+        <button id="tab-store" type="button" class="space-tab py-gutter-xs rounded-md text-light-on-primary font-label text-label-sm">到店约化妆师</button>
+      </div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b from-transparent to-light-surface-bright"></div>
+    </header>
+
+    <!-- 区块二：暖白留白区 · 静态位置卡 + 空间大图列表 -->
+    <main class="px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- 静态演示位置卡（非真实定位） -->
+      <div class="p-gutter-md rounded-xl bg-light-surface-container flex items-center justify-between gap-gutter-sm border border-light-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary">map</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">南山区 · 科技园片区（静态位置示意）</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">未开启真实定位，可手动切换深圳片区</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 自助化妆位列表 -->
+      <div id="self-list" class="flex flex-col gap-gutter-lg">
+        <article class="relative rounded-xl overflow-hidden shadow-md">
+          <img src="../../images/space_nanshan.jpg" alt="光影美妆舱" class="w-full h-56 object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-hud-glass/80 via-transparent to-transparent"></div>
+          <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/65 backdrop-blur-md text-light-on-primary border border-light-on-primary/20">0.8km · 营业至 23:00</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/65 backdrop-blur-md text-light-inverse-primary border border-light-on-primary/20">卫生已消杀 (演示)</span>
+          </div>
+          <div class="absolute bottom-gutter-sm left-gutter-sm right-gutter-sm p-gutter-md rounded-lg bg-hud-glass/65 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary flex items-end justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md">光影美妆舱 · 科技园店</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/90">三色补光镜 / 一次性用品 / 轮椅无障碍通道</p>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">¥39 / 小时（仅镜位）</span>
+            </div>
+            <button type="button" class="open-space-modal px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm shrink-0">选时段</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- 到店约化妆师列表 -->
+      <div id="store-list" hidden class="flex flex-col gap-gutter-lg">
+        <article class="relative rounded-xl overflow-hidden shadow-md">
+          <img src="../../images/artist_lin.jpg" alt="林知夏驻店工作室" class="w-full h-56 object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-hud-glass/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-gutter-sm left-gutter-sm right-gutter-sm p-gutter-md rounded-lg bg-hud-glass/65 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary flex items-end justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md">光影工作室 · 化妆师驻店服务</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/90">含镜位与化妆师全套服务，无需另付镜位费</p>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">¥268起</span>
+            </div>
+            <a href="../p08-artist-detail/P08_Artist_Detail.html" class="px-gutter-md py-gutter-sm rounded-md bg-accent-ink text-light-on-primary font-label text-label-sm shrink-0">去预约</a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- 门店设施与时段选择弹窗 -->
+    <div id="space-modal" hidden class="fixed inset-0 z-50 bg-hud-glass/60 backdrop-blur-sm flex items-end justify-center p-page-margin">
+      <div class="w-full max-w-md bg-light-surface-container-lowest/95 backdrop-blur-md rounded-xl p-gutter-lg flex flex-col gap-gutter-md shadow-lg border border-light-outline-variant/50">
+        <div class="flex items-center justify-between">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">光影美妆舱 · 设施与时段</h3>
+          <button id="close-space-modal" type="button" aria-label="关闭" class="p-gutter-xs text-light-on-surface-variant">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="p-gutter-md rounded-lg bg-light-surface-container flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">卫生与用品状态（演示数据）</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">提供 5000K-3200K 调光镜台、一次性粉扑/棉签、卷发棒及 75% 酒精湿巾，一客一清。</p>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" class="space-slot py-gutter-sm rounded-md border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-md tabular-nums">17:00</button>
+          <button type="button" class="space-slot py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tabular-nums">18:00</button>
+          <button type="button" class="space-slot py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tabular-nums">19:00</button>
+        </div>
+        <a href="../p09-booking-confirm/P09_Booking_Confirm.html" class="w-full py-gutter-sm rounded-md bg-accent-ink text-light-on-primary font-label text-label-lg text-center">确认镜位并去预约 (¥39)</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tabSelf = document.getElementById('tab-self');
+      var tabStore = document.getElementById('tab-store');
+      var selfList = document.getElementById('self-list');
+      var storeList = document.getElementById('store-list');
+      var modal = document.getElementById('space-modal');
+
+      tabSelf?.addEventListener('click', function () {
+        selfList.hidden = false;
+        storeList.hidden = true;
+        tabSelf.className = 'space-tab py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm';
+        tabStore.className = 'space-tab py-gutter-xs rounded-md text-light-on-primary font-label text-label-sm';
+      });
+      tabStore?.addEventListener('click', function () {
+        selfList.hidden = true;
+        storeList.hidden = false;
+        tabStore.className = 'space-tab py-gutter-xs rounded-md bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm';
+        tabSelf.className = 'space-tab py-gutter-xs rounded-md text-light-on-primary font-label text-label-sm';
+      });
+      document.querySelectorAll('.open-space-modal').forEach(function (b) {
+        b.addEventListener('click', function () { if (modal) modal.hidden = false; });
+      });
+      document.getElementById('close-space-modal')?.addEventListener('click', function () {
+        if (modal) modal.hidden = true;
+      });
+    })();
+  </script>
+</body>
+</html>

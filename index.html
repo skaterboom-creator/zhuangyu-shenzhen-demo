@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7fc">
+  <title>妆遇深圳 · 小程序交互演示</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Instrument Sans", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      color: #111827;
+      background: #f3f7fc;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --blue: #1659c8;
+      --blue-deep: #0a4bb8;
+      --ink-soft: #627087;
+      --line: #dce5f2;
+      --surface: rgba(255, 255, 255, .88);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; min-height: 100vh; }
+    button, select { font: inherit; }
+    button { color: inherit; }
+    .app { min-height: 100vh; display: grid; grid-template-columns: 272px minmax(0, 1fr); }
+    .rail {
+      position: sticky; top: 0; height: 100vh; overflow: auto;
+      padding: 22px 17px 18px; border-right: 1px solid rgba(220, 229, 242, .9);
+      background: rgba(250, 252, 255, .86); backdrop-filter: blur(18px);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 8px 21px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 13px;
+      color: white; background: linear-gradient(145deg, #4388ea, #0a4bb8);
+      box-shadow: 0 8px 22px rgba(22, 89, 200, .2); font-weight: 700; letter-spacing: -.05em;
+    }
+    .brand-title { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -.03em; }
+    .brand-sub { margin: 3px 0 0; color: #8390a3; font-size: 11px; }
+    .rail-label { margin: 7px 9px 9px; color: #929daf; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+    .group + .group { margin-top: 14px; }
+    .screen-list { display: grid; gap: 3px; }
+    .screen-link {
+      display: flex; align-items: center; width: 100%; min-height: 36px; gap: 9px; padding: 7px 9px;
+      border: 0; border-radius: 10px; background: transparent; text-align: left; cursor: pointer;
+      color: #5d6b80; font-size: 12px; transition: background .18s ease, color .18s ease, transform .18s ease;
+    }
+    .screen-link:hover { background: #edf3fb; color: #174b9d; }
+    .screen-link:active { transform: scale(.985); }
+    .screen-link[aria-current="page"] { color: #0d4aa8; background: #e7f0fd; font-weight: 650; }
+    .screen-number { width: 23px; flex: 0 0 23px; color: #9ba7b8; font: 600 10px "Source Code Pro", monospace; }
+    .screen-link[aria-current="page"] .screen-number { color: var(--blue); }
+    .rail-foot { margin: 19px 7px 2px; padding: 11px 12px; border: 1px solid #e1e9f4; border-radius: 13px; color: #738097; background: #fff; font-size: 10px; line-height: 1.55; }
+    .rail-foot strong { color: #3a4a62; }
+    .workspace { min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between;
+      min-height: 70px; padding: 11px 26px; border-bottom: 1px solid rgba(220, 229, 242, .8);
+      background: rgba(247, 250, 254, .8); backdrop-filter: blur(20px);
+    }
+    .heading { min-width: 0; }
+    .eyebrow { margin: 0 0 3px; color: #8794a7; font-size: 10px; letter-spacing: .08em; }
+    .page-title { overflow: hidden; margin: 0; color: #172238; font-size: 17px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+    .tools { display: flex; align-items: center; gap: 7px; }
+    .tool-button, .device-select {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 35px; padding: 0 11px;
+      border: 1px solid #dce5f2; border-radius: 10px; color: #53627a; background: rgba(255,255,255,.9);
+      font-size: 11px; cursor: pointer; transition: border-color .18s ease, color .18s ease, background .18s ease;
+    }
+    .tool-button:hover, .device-select:hover { color: #124fae; border-color: #a9c4ec; background: white; }
+    .tool-button:disabled { opacity: .4; cursor: default; }
+    .device-select { padding-right: 9px; }
+    .screen-picker { display: none; max-width: 138px; padding-right: 8px; text-overflow: ellipsis; }
+    .workspace-main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 238px; min-height: 0; }
+    .stage {
+      position: relative; display: grid; place-items: center; min-height: 0; overflow: auto; padding: 22px 26px 26px;
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(192, 216, 248, .46), transparent 39%),
+        radial-gradient(ellipse at 12% 88%, rgba(227, 237, 250, .65), transparent 38%),
+        #f3f7fc;
+    }
+    .device {
+      width: var(--device-width, 390px); max-width: 100%; height: min(844px, calc(100vh - 130px)); min-height: 500px;
+      padding: 7px; border: 1px solid rgba(22, 34, 56, .13); border-radius: 37px; background: #172238;
+      box-shadow: 0 28px 64px rgba(36, 57, 89, .18), 0 4px 11px rgba(35, 52, 81, .12);
+      transition: width .2s ease;
+    }
+    .device-screen { width: 100%; height: 100%; overflow: hidden; border-radius: 30px; background: #f5f8fc; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; background: #f5f8fc; }
+    .inspector {
+      display: flex; flex-direction: column; gap: 19px; padding: 21px 17px; border-left: 1px solid rgba(220,229,242,.8);
+      background: rgba(250,252,255,.7);
+    }
+    .inspector-card { padding: 14px; border: 1px solid #e0e8f3; border-radius: 15px; background: rgba(255,255,255,.8); }
+    .inspector-label { margin: 0 0 8px; color: #8a96a9; font-size: 10px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+    .inspector-name { margin: 0; color: #24324a; font-size: 13px; line-height: 1.45; font-weight: 650; }
+    .inspector-copy { margin: 7px 0 0; color: #76849a; font-size: 11px; line-height: 1.55; }
+    .flow-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .flow-list li { display: flex; gap: 8px; color: #647188; font-size: 11px; line-height: 1.45; }
+    .flow-dot { width: 6px; height: 6px; flex: 0 0 6px; margin-top: 5px; border-radius: 50%; background: #81a8df; }
+    .status-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 5px 8px; border-radius: 20px; color: #365e9c; background: #edf4fd; font-size: 10px; }
+    .status-pill::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #36a276; }
+    .mobile-menu { display: none; }
+    @media (max-width: 1050px) {
+      .workspace-main { grid-template-columns: minmax(0, 1fr); }
+      .inspector { display: none; }
+    }
+    @media (max-width: 720px) {
+      .app { display: block; }
+      .rail { display: none; }
+      .topbar { min-height: 58px; padding: 8px 12px; gap: 8px; }
+      .eyebrow { display: none; }
+      .page-title { max-width: 42vw; font-size: 14px; }
+      .tools { gap: 5px; }
+      .tool-button, .device-select { min-height: 33px; padding: 0 8px; font-size: 10px; }
+      .device-select { display: none; }
+      .screen-picker { display: inline-flex; width: 126px; min-height: 33px; font-size: 10px; }
+      .page-title { max-width: 25vw; font-size: 12px; }
+      .stage { display: block; min-height: calc(100dvh - 58px); padding: 0; overflow: hidden; background: #172238; }
+      .device { width: 100% !important; max-width: 100%; height: calc(100dvh - 58px); min-height: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #f5f8fc; }
+      .device-screen { border-radius: 0; }
+      .tool-button.secondary { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="rail" aria-label="页面导航">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">妆</div>
+        <div><p class="brand-title">妆遇深圳</p><p class="brand-sub">微信小程序 · 交互演示</p></div>
+      </div>
+      <nav id="screen-navigation"></nav>
+      <div class="rail-foot"><strong>演示环境</strong><br>使用 Stitch 页面与演示数据，不触发真实 AI、支付或订单。</div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div class="heading">
+          <p class="eyebrow">STITCH HIGH-FIDELITY PROTOTYPE</p>
+          <h1 id="page-title" class="page-title">妆遇深圳 · 小程序交互演示</h1>
+        </div>
+        <div class="tools">
+          <select id="screen-picker" class="screen-picker" aria-label="选择演示页面"></select>
+          <select id="device-width" class="device-select" aria-label="预览宽度">
+            <option value="390">390 px · 主画布</option>
+            <option value="375">375 px · 窄屏</option>
+          </select>
+          <button id="previous-screen" class="tool-button secondary" type="button" aria-label="上一屏">← 上一屏</button>
+          <button id="next-screen" class="tool-button secondary" type="button" aria-label="下一屏">下一屏 →</button>
+          <button id="open-screen" class="tool-button" type="button">单独打开</button>
+        </div>
+      </header>
+
+      <main class="workspace-main">
+        <div class="stage">
+          <div class="device" id="device-frame">
+            <div class="device-screen"><iframe id="screen-frame" title="妆遇深圳小程序当前页面"></iframe></div>
+          </div>
+        </div>
+        <aside class="inspector" aria-label="当前演示信息">
+          <section class="inspector-card">
+            <p class="inspector-label">Current screen</p>
+            <h2 id="inspector-name" class="inspector-name">P01 首页 · 妆遇深圳</h2>
+            <p id="inspector-copy" class="inspector-copy">首页入口、AI 选妆、妆型发现与附近服务。</p>
+            <span class="status-pill">原型交互可用</span>
+          </section>
+          <section class="inspector-card">
+            <p class="inspector-label">演示主路径</p>
+            <ul class="flow-list">
+              <li><span class="flow-dot"></span>首页 → AI 选妆 → 妆容建议</li>
+              <li><span class="flow-dot"></span>查看妆容 → 化妆师 → 预约确认</li>
+              <li><span class="flow-dot"></span>预约结果 → 订单列表与详情</li>
+              <li><span class="flow-dot"></span>也可从找妆分类直接浏览服务</li>
+            </ul>
+          </section>
+          <section class="inspector-card">
+            <p class="inspector-label">导航提示</p>
+            <p class="inspector-copy">页面内按钮和底部导航可直接操作。左侧目录可快速跳转到任意 Stitch 画面。</p>
+          </section>
+        </aside>
+      </main>
+    </section>
+  </div>
+
+  <script>
+    const screens = [
+      { id: 'p01-home', group: '发现与选妆', number: 'P01', title: '首页 · 妆遇深圳', file: 'screens/p01-home/P01_Home.html', copy: '首页入口、AI 选妆、妆型发现与附近服务。' },
+      { id: 'p02-categories', group: '发现与选妆', number: 'P02', title: '找妆分类与列表', file: 'screens/p02-categories/P02_Categories.html', copy: '浏览妆型、服务方式与可预约化妆师。' },
+      { id: 'p03-ai-start', group: '发现与选妆', number: 'P03', title: 'AI 选妆开始', file: 'screens/p03-ai-start/P03_AI_Start.html', copy: '按场景、妆感、预算和时间整理选妆偏好。' },
+      { id: 'p04-selfie-guide', group: '发现与选妆', number: 'P04', title: '自拍与拍摄说明', file: 'screens/p04-selfie-guide/P04_Selfie_Guide.html', copy: '说明可选自拍流程，并可跳过照片继续。' },
+      { id: 'p05-ai-result', group: '发现与选妆', number: 'P05', title: 'AI 分析结果', file: 'screens/p05-ai-result/P05_AI_Result.html', copy: '展示演示分析摘要、推荐妆容与下一步入口。' },
+      { id: 'p06-look-detail', group: '发现与选妆', number: 'P06', title: '妆容预览与详情', file: 'screens/p06-look-detail/P06_Look_Detail.html', copy: '对比妆感预览并查看同款服务。' },
+      { id: 'p07-artist-list', group: '化妆师与预约', number: 'P07', title: '化妆师与服务列表', file: 'screens/p07-artist-list/P07_Artist_List.html', copy: '按服务方式查看化妆师与代表作品。' },
+      { id: 'p08-artist-detail', group: '化妆师与预约', number: 'P08', title: '化妆师详情', file: 'screens/p08-artist-detail/P08_Artist_Detail.html', copy: '查看化妆师作品、服务项目和演示档期。' },
+      { id: 'p09-booking-confirm', group: '化妆师与预约', number: 'P09', title: '预约确认', file: 'screens/p09-booking-confirm/P09_Booking_Confirm.html', copy: '确认服务方式、地点、时间、费用与说明。' },
+      { id: 'p10-order-detail', group: '化妆师与预约', number: 'P10', title: '预约成功与订单详情', file: 'screens/p10-order-detail/P10_Order_Detail.html', copy: '查看演示预约状态及订单信息。' },
+      { id: 'p11-spaces', group: '化妆师与预约', number: 'P11', title: '附近门店与自助空间', file: 'screens/p11-spaces/P11_Spaces.html', copy: '切换自助镜位和到店化妆服务。' },
+      { id: 'p12-community', group: '内容与账户', number: 'P12', title: '社区与教学内容', file: 'screens/p12-community/P12_Community.html', copy: '浏览妆容教程、同城活动并回到相关服务。' },
+      { id: 'p13-orders', group: '内容与账户', number: 'P13', title: '订单列表', file: 'screens/p13-orders/P13_Orders.html', copy: '按订单状态筛选并打开预约详情。' },
+      { id: 'p14-profile', group: '内容与账户', number: 'P14', title: '我的', file: 'screens/p14-profile/P14_Profile.html', copy: '查看收藏、订单快捷入口与授权说明。' },
+      { id: 'p15-institutions', group: '内容与账户', number: 'P15', title: '机构信息与咨询说明', file: 'screens/p15-institutions/P15_Institutions.html', copy: '查看机构介绍与演示咨询说明。' },
+    ];
+
+    const groups = ['发现与选妆', '化妆师与预约', '内容与账户'];
+    const screenPicker = document.getElementById('screen-picker');
+    screenPicker.innerHTML = screens.map((item) => `<option value="${item.id}">${item.number} ${item.title}</option>`).join('');
+    const frame = document.getElementById('screen-frame');
+    const navigation = document.getElementById('screen-navigation');
+    const pageTitle = document.getElementById('page-title');
+    const inspectorName = document.getElementById('inspector-name');
+    const inspectorCopy = document.getElementById('inspector-copy');
+    const deviceFrame = document.getElementById('device-frame');
+    let activeIndex = 0;
+
+    function setActive(index, updateFrame = true) {
+      activeIndex = Math.max(0, Math.min(screens.length - 1, index));
+      const item = screens[activeIndex];
+      document.querySelectorAll('.screen-link').forEach((button, i) => {
+        if (i === activeIndex) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      });
+      pageTitle.textContent = `${item.number} ${item.title}`;
+      screenPicker.value = item.id;
+      inspectorName.textContent = `${item.number} ${item.title}`;
+      inspectorCopy.textContent = item.copy;
+      document.getElementById('previous-screen').disabled = activeIndex === 0;
+      document.getElementById('next-screen').disabled = activeIndex === screens.length - 1;
+      if (updateFrame) frame.src = new URL(item.file, window.location.href).href;
+      if (location.hash !== `#${item.id}`) history.replaceState(null, '', `#${item.id}`);
+    }
+
+    groups.forEach((group) => {
+      const section = document.createElement('section');
+      section.className = 'group';
+      const label = document.createElement('p');
+      label.className = 'rail-label';
+      label.textContent = group;
+      const list = document.createElement('div');
+      list.className = 'screen-list';
+      screens.filter((item) => item.group === group).forEach((item) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'screen-link';
+        button.dataset.screen = item.id;
+        button.innerHTML = `<span class="screen-number">${item.number}</span><span>${item.title}</span>`;
+        button.addEventListener('click', () => setActive(screens.indexOf(item)));
+        list.append(button);
+      });
+      section.append(label, list);
+      navigation.append(section);
+    });
+
+    frame.addEventListener('load', () => {
+      try {
+        const path = frame.contentWindow.location.pathname;
+        const matchedIndex = screens.findIndex((item) => path.endsWith('/' + item.file));
+        if (matchedIndex !== -1 && matchedIndex !== activeIndex) setActive(matchedIndex, false);
+        const current = screens[activeIndex];
+        if (location.hash !== `#${current.id}`) history.replaceState(null, '', `#${current.id}`);
+      } catch { /* The embedded screen remains usable if browser isolation rules change. */ }
+    });
+
+    document.getElementById('previous-screen').addEventListener('click', () => setActive(activeIndex - 1));
+    document.getElementById('next-screen').addEventListener('click', () => setActive(activeIndex + 1));
+    document.getElementById('device-width').addEventListener('change', (event) => {
+      deviceFrame.style.setProperty('--device-width', `${event.target.value}px`);
+    });
+    screenPicker.addEventListener('change', (event) => {
+      const nextIndex = screens.findIndex((item) => item.id === event.target.value);
+      if (nextIndex >= 0) setActive(nextIndex);
+    });
+    document.getElementById('open-screen').addEventListener('click', () => {
+      const currentUrl = new URL(frame.contentWindow.location.href);
+      window.open(currentUrl.href, '_blank', 'noopener,noreferrer');
+    });
+    window.addEventListener('keydown', (event) => {
+      if (event.altKey && event.key === 'ArrowLeft') setActive(activeIndex - 1);
+      if (event.altKey && event.key === 'ArrowRight') setActive(activeIndex + 1);
+    });
+
+    const requested = screens.findIndex((item) => item.id === location.hash.slice(1));
+    setActive(requested < 0 ? 0 : requested);
+  </script>
+</body>
+</html>

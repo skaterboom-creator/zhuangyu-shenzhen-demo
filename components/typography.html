@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typography — 妆遇深圳 · AI 美妆师平台设计系统</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } body { font-family: "Instrument Sans", "Noto Sans SC", sans-serif; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface p-gutter-xl max-w-5xl mx-auto">
+
+  <header class="mb-section">
+    <h1 class="font-headline text-headline-lg mb-gutter-sm">Typography</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant">
+      移动端字号层级规范：大字号用于 AI 主视觉与区块标题，正文字号保证价格与规则清晰可读。
+    </p>
+  </header>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-xs">display</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-gutter-lg">
+      用于 AI 选妆首屏主视觉标语，移动端使用 display-lg-mobile。
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-lg">
+      <!-- COMPONENT: typography-display -->
+      <h1
+        data-component-id="typography-display"
+        data-component-type="typography"
+        data-component-variant="display"
+        data-design-text-token="display-lg-mobile"
+        class="font-display text-display-lg-mobile text-light-on-surface text-balance"
+      >看看今天适合什么妆</h1>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-xs">body</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-gutter-lg">
+      用于服务介绍、预约说明与演示数据提示。
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-lg">
+      <!-- COMPONENT: typography-body -->
+      <p
+        data-component-id="typography-body"
+        data-component-type="typography"
+        data-component-variant="body"
+        data-design-text-token="body-md"
+        class="font-body text-body-md text-light-on-surface-variant text-pretty"
+      >从日常通勤、约会到新娘跟妆与二次元 COS，AI 帮您快速匹配深圳本地化妆师与自助空间。</p>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-xs">label</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-gutter-lg">
+      用于按钮文案、分类标签与演示数据角标。
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-lg">
+      <!-- COMPONENT: typography-label -->
+      <span
+        data-component-id="typography-label"
+        data-component-type="typography"
+        data-component-variant="label"
+        data-design-text-token="label-sm"
+        class="font-label text-label-sm text-light-primary"
+      >体验版 · 演示数据</span>
+    </div>
+  </section>
+
+</body>
+</html>

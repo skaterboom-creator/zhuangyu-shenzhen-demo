@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P02 找妆分类与列表 · 妆遇深圳</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body { font-family: "Instrument Sans", "Noto Sans SC", sans-serif; }
+    @keyframes editorialFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade-up { animation: editorialFadeUp 360ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fade-up { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface-bright text-light-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface-bright flex flex-col relative pb-24">
+
+    <!-- 区块一：日系暖杏云雾渐变标题区（底部自然羽化过渡到和纸暖白） -->
+    <header class="relative bg-gradient-to-b from-hero-top to-hero-mid px-page-margin pt-gutter-lg pb-14 text-light-on-primary flex flex-col gap-gutter-md">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <div class="absolute -top-6 -left-8 w-44 h-24 rounded-full bg-light-surface-container-lowest/20 blur-2xl"></div>
+        <div class="absolute top-4 right-2 w-36 h-20 rounded-full bg-light-inverse-primary/25 blur-2xl"></div>
+        <div class="absolute bottom-6 left-1/3 w-48 h-16 rounded-full bg-light-surface-container-lowest/15 blur-xl"></div>
+      </div>
+      <div class="relative z-10 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-primary">找妆</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary">演示数据</span>
+        </div>
+        <button id="city-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-sm">location_on</span>
+          <span id="city-label" data-design-text-token="label-sm">深圳 · 全城</span>
+        </button>
+      </div>
+
+      <!-- 平行 9 大妆型横滑导航 -->
+      <div role="tablist" aria-label="妆型分类" class="relative z-10 flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button type="button" role="tab" aria-selected="true" data-cat="全部" class="cat-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm transition-colors duration-state-change">全部</button>
+        <button type="button" role="tab" aria-selected="false" data-cat="日常快妆" class="cat-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm transition-colors duration-state-change">日常快妆</button>
+        <button type="button" role="tab" aria-selected="false" data-cat="新娘婚礼" class="cat-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm transition-colors duration-state-change">新娘婚礼</button>
+        <button type="button" role="tab" aria-selected="false" data-cat="宴会活动" class="cat-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm transition-colors duration-state-change">宴会活动</button>
+        <button type="button" role="tab" aria-selected="false" data-cat="写真拍摄" class="cat-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm transition-colors duration-state-change">写真拍摄</button>
+        <button type="button" role="tab" aria-selected="false" data-cat="舞台演出" class="cat-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm transition-colors duration-state-change">舞台演出</button>
+        <button type="button" role="tab" aria-selected="false" data-cat="夜店派对" class="cat-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm transition-colors duration-state-change">夜店派对</button>
+        <button type="button" role="tab" aria-selected="false" data-cat="汉服古风" class="cat-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm transition-colors duration-state-change">汉服古风</button>
+        <button type="button" role="tab" aria-selected="false" data-cat="二次元 COS" class="cat-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm transition-colors duration-state-change">二次元 COS</button>
+        <button type="button" role="tab" aria-selected="false" data-cat="影视特效" class="cat-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm transition-colors duration-state-change">影视特效</button>
+      </div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b from-transparent to-light-surface-bright"></div>
+    </header>
+
+    <!-- 区块二：暖白留白区 · 筛选与排序条 + 作品大图流 -->
+    <main class="px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- 筛选与排序栏 -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-filter-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm border border-light-outline-variant">
+            <span class="material-symbols-outlined text-label-sm">tune</span>
+            <span data-design-text-token="label-sm">筛选</span>
+            <span id="filter-count" data-design-text-token="label-sm" class="text-light-primary"></span>
+          </button>
+          <button id="sort-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">
+            <span id="sort-label" data-design-text-token="label-sm">优先可约</span>
+            <span class="material-symbols-outlined text-label-sm">swap_vert</span>
+          </button>
+        </div>
+        <span id="result-count" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">共 4 项服务</span>
+      </div>
+
+      <!-- 化妆师与门店大图列表（去同质化圆角白卡，采用大图+悬浮磨砂信息条） -->
+      <div id="service-list" class="flex flex-col gap-gutter-lg">
+        <!-- 服务 1：林知夏 -->
+        <article data-cat="日常快妆,二次元 COS,写真拍摄" data-mode="到店,上门" class="service-card anim-fade-up relative rounded-xl overflow-hidden shadow-md">
+          <img src="../../images/artist_lin.jpg" alt="林知夏作品实拍" class="w-full h-56 object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-hud-glass/75 via-transparent to-transparent"></div>
+          <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/65 backdrop-blur-md border border-light-on-primary/20 text-light-on-primary">南山 1.2km · 今日 18:30</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/65 backdrop-blur-md border border-light-on-primary/20 text-light-on-primary">4.9 分 (演示)</span>
+          </div>
+          <div class="absolute bottom-gutter-sm left-gutter-sm right-gutter-sm p-gutter-md rounded-lg bg-hud-glass/60 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary flex items-end justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md">林知夏 · 资深化妆师</h2>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/85">日常快妆 / 二次元 COS · 含底妆与假睫毛</p>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">¥268起</span>
+            </div>
+            <a href="../p08-artist-detail/P08_Artist_Detail.html" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">
+              <span data-design-text-token="label-sm">看档期</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 服务 2：光影美妆舱 -->
+        <article data-cat="日常快妆,宴会活动,二次元 COS" data-mode="自助空间" class="service-card anim-fade-up relative rounded-xl overflow-hidden shadow-md">
+          <img src="../../images/space_nanshan.jpg" alt="光影美妆舱自助空间" class="w-full h-52 object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-hud-glass/75 via-transparent to-transparent"></div>
+          <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/65 backdrop-blur-md border border-light-on-primary/20 text-light-on-primary">科技园 0.8km · 自助镜位</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/65 backdrop-blur-md border border-light-on-primary/20 text-light-on-primary">即时可约</span>
+          </div>
+          <div class="absolute bottom-gutter-sm left-gutter-sm right-gutter-sm p-gutter-md rounded-lg bg-hud-glass/60 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary flex items-end justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md">光影美妆舱 · 科技园店</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/85">三色补光镜台 / 一次性工具 / 戴森造型器</p>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">¥39 / 小时</span>
+            </div>
+            <a href="../p11-spaces/P11_Spaces.html" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">
+              <span data-design-text-token="label-sm">约镜位</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 服务 3：苏晚晴新娘跟妆 -->
+        <article data-cat="新娘婚礼,宴会活动,汉服古风" data-mode="上门,活动现场" class="service-card anim-fade-up relative rounded-xl overflow-hidden shadow-md">
+          <img src="../../images/look_date.jpg" alt="新娘与宴会妆实拍" class="w-full h-56 object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-hud-glass/75 via-transparent to-transparent"></div>
+          <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/65 backdrop-blur-md border border-light-on-primary/20 text-light-on-primary">福田 · 全城上门</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/65 backdrop-blur-md border border-light-on-primary/20 text-light-on-primary">需确认档期</span>
+          </div>
+          <div class="absolute bottom-gutter-sm left-gutter-sm right-gutter-sm p-gutter-md rounded-lg bg-hud-glass/60 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary flex items-end justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md">苏晚晴 · 婚礼与汉服造型</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/85">新娘婚礼 / 汉服古风 · 含试妆沟通与发饰搭配</p>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">¥880起</span>
+            </div>
+            <a href="../p08-artist-detail/P08_Artist_Detail.html" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">
+              <span data-design-text-token="label-sm">先咨询</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 服务 4：Kira 舞台与特效 -->
+        <article data-cat="舞台演出,夜店派对,影视特效,二次元 COS" data-mode="到店,活动现场" class="service-card anim-fade-up relative rounded-xl overflow-hidden shadow-md">
+          <img src="../../images/look_cos.jpg" alt="Kira 主题妆实拍" class="w-full h-52 object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-hud-glass/75 via-transparent to-transparent"></div>
+          <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/65 backdrop-blur-md border border-light-on-primary/20 text-light-on-primary">会展中心 2.1km</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/65 backdrop-blur-md border border-light-on-primary/20 text-light-on-primary">4.8 分 (演示)</span>
+          </div>
+          <div class="absolute bottom-gutter-sm left-gutter-sm right-gutter-sm p-gutter-md rounded-lg bg-hud-glass/60 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary flex items-end justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md">Kira · 舞台特效与 COS</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/85">舞台演出 / 夜店派对 / 影视特效 · 含假发微调</p>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">¥350起</span>
+            </div>
+            <a href="../p08-artist-detail/P08_Artist_Detail.html" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">
+              <span data-design-text-token="label-sm">看档期</span>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- 无结果空状态 -->
+      <div id="empty-state" hidden class="rounded-xl bg-light-surface-container p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-secondary-container text-light-primary">
+          <span class="material-symbols-outlined text-headline-md">search_off</span>
+        </span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">当前筛选条件下暂无匹配服务</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">已保留你的筛选偏好，可清除筛选或切换至全城查看</p>
+        </div>
+        <button id="reset-filter-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">清除筛选条件</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- 筛选抽屉（底部磨砂弹窗） -->
+    <div id="filter-modal" hidden class="fixed inset-0 z-50 bg-hud-glass/60 backdrop-blur-sm flex items-end justify-center p-page-margin">
+      <div class="w-full max-w-md bg-light-surface-container-lowest/95 backdrop-blur-md rounded-xl p-gutter-lg flex flex-col gap-gutter-md shadow-lg border border-light-outline-variant/50">
+        <div class="flex items-center justify-between">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">筛选服务条件</h3>
+          <button id="close-filter-btn" type="button" aria-label="关闭" class="p-gutter-xs text-light-on-surface-variant">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">服务方式（可多选）</span>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" data-mode="到店" class="mode-chip px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">到店化妆</button>
+            <button type="button" data-mode="上门" class="mode-chip px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">上门服务</button>
+            <button type="button" data-mode="活动现场" class="mode-chip px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">活动现场</button>
+            <button type="button" data-mode="自助空间" class="mode-chip px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">自助化妆空间</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm pt-gutter-sm">
+          <button id="clear-modal-btn" type="button" class="flex-1 py-gutter-sm rounded-md border border-light-outline-variant text-light-on-surface font-label text-label-lg">清空</button>
+          <button id="apply-modal-btn" type="button" class="flex-1 py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">显示结果</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部固定导航（首页、找妆、订单、我的） -->
+    <nav aria-label="小程序主导航" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-light-surface-container-lowest/85 backdrop-blur-md border-t border-light-outline-variant/60 px-gutter-sm py-gutter-sm shadow-lg">
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" role="tablist" class="grid grid-cols-4 gap-gutter-xs">
+        <a href="../p01-home/P01_Home.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface">
+          <span aria-hidden="true" class="material-symbols-outlined text-headline-md">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">首页</span>
+        </a>
+        <a href="../p02-categories/P02_Categories.html" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-DEFAULT text-light-primary">
+          <span aria-hidden="true" class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">face_retouching_natural</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">找妆</span>
+        </a>
+        <a href="../p13-orders/P13_Orders.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface">
+          <span aria-hidden="true" class="material-symbols-outlined text-headline-md">receipt_long</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">订单</span>
+        </a>
+        <a href="../p14-profile/P14_Profile.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface">
+          <span aria-hidden="true" class="material-symbols-outlined text-headline-md">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">我的</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var activeCat = '全部';
+      var selectedModes = [];
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.service-card'));
+      var resultCount = document.getElementById('result-count');
+      var emptyState = document.getElementById('empty-state');
+      var filterModal = document.getElementById('filter-modal');
+      var filterCount = document.getElementById('filter-count');
+
+      function applyFilters() {
+        var visible = 0;
+        cards.forEach(function (card) {
+          var cats = (card.getAttribute('data-cat') || '').split(',');
+          var modes = (card.getAttribute('data-mode') || '').split(',');
+          var matchCat = activeCat === '全部' || cats.indexOf(activeCat) !== -1;
+          var matchMode = selectedModes.length === 0 || selectedModes.some(function (m) { return modes.indexOf(m) !== -1; });
+          var show = matchCat && matchMode;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        if (resultCount) resultCount.textContent = '共 ' + visible + ' 项服务';
+        if (emptyState) emptyState.hidden = visible > 0;
+        if (filterCount) filterCount.textContent = selectedModes.length ? '· ' + selectedModes.length : '';
+      }
+
+      document.querySelectorAll('.cat-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeCat = pill.getAttribute('data-cat');
+          document.querySelectorAll('.cat-pill').forEach(function (p) {
+            var isAct = p === pill;
+            p.setAttribute('aria-selected', isAct ? 'true' : 'false');
+            p.className = isAct
+              ? 'cat-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm transition-colors duration-state-change'
+              : 'cat-pill shrink-0 px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm transition-colors duration-state-change';
+          });
+          applyFilters();
+        });
+      });
+
+      document.getElementById('open-filter-btn')?.addEventListener('click', function () {
+        if (filterModal) filterModal.hidden = false;
+      });
+      document.getElementById('close-filter-btn')?.addEventListener('click', function () {
+        if (filterModal) filterModal.hidden = true;
+      });
+      document.querySelectorAll('.mode-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var m = chip.getAttribute('data-mode');
+          var idx = selectedModes.indexOf(m);
+          if (idx === -1) {
+            selectedModes.push(m);
+            chip.className = 'mode-chip px-gutter-md py-gutter-xs rounded-full border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm';
+          } else {
+            selectedModes.splice(idx, 1);
+            chip.className = 'mode-chip px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm';
+          }
+        });
+      });
+      document.getElementById('clear-modal-btn')?.addEventListener('click', function () {
+        selectedModes = [];
+        document.querySelectorAll('.mode-chip').forEach(function (chip) {
+          chip.className = 'mode-chip px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm';
+        });
+      });
+      document.getElementById('apply-modal-btn')?.addEventListener('click', function () {
+        if (filterModal) filterModal.hidden = true;
+        applyFilters();
+      });
+      document.getElementById('reset-filter-btn')?.addEventListener('click', function () {
+        activeCat = '全部';
+        selectedModes = [];
+        applyFilters();
+      });
+      var sortModes = ['优先可约', '距离最近', '价格从低到高'];
+      var sortIdx = 0;
+      document.getElementById('sort-btn')?.addEventListener('click', function () {
+        sortIdx = (sortIdx + 1) % sortModes.length;
+        var sl = document.getElementById('sort-label');
+        if (sl) sl.textContent = sortModes[sortIdx];
+      });
+    })();
+  </script>
+</body>
+</html>

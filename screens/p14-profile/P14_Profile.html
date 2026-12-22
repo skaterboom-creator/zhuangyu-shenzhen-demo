@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P14 我的 · 妆遇深圳</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: "Instrument Sans", "Noto Sans SC", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface-bright text-light-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface-bright flex flex-col relative pb-24">
+
+    <!-- 区块一：日系暖杏云雾渐变用户头部（免登录体验用户） -->
+    <header class="relative bg-gradient-to-b from-hero-top to-hero-mid px-page-margin pt-gutter-xl pb-16 text-light-on-primary flex flex-col gap-gutter-lg">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <div class="absolute -top-6 -left-8 w-44 h-24 rounded-full bg-light-surface-container-lowest/20 blur-2xl"></div>
+        <div class="absolute top-6 right-2 w-40 h-20 rounded-full bg-light-inverse-primary/25 blur-2xl"></div>
+        <div class="absolute bottom-8 left-1/3 w-48 h-16 rounded-full bg-light-surface-container-lowest/15 blur-xl"></div>
+      </div>
+      <div class="relative z-10 flex items-center justify-between">
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-hud-glass/50 backdrop-blur-md border border-light-on-primary/25">
+            <span class="material-symbols-outlined text-headline-lg-mobile">person</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md">体验用户</h1>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/45 border border-light-on-primary/25">免登录演示</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/90">深圳 · 妆遇体验版用户</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 订单摘要磨砂玻璃条 -->
+      <a href="../p13-orders/P13_Orders.html" class="relative z-10 p-gutter-md rounded-xl bg-hud-glass/55 backdrop-blur-md border border-light-on-primary/25 grid grid-cols-3 text-center">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums">1</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-inverse-primary">待确认</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums">1</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-inverse-primary">待服务</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums">0</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-inverse-primary">已完成</span>
+        </div>
+      </a>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b from-transparent to-light-surface-bright"></div>
+    </header>
+
+    <!-- 区块二：暖白留白区 · 收藏 + 授权管理 + 机构与帮助入口 -->
+    <main class="px-page-margin py-section flex flex-col gap-gutter-xl">
+      <!-- 我的收藏（可切换空状态） -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">收藏的妆容与化妆师</h2>
+          <button id="toggle-fav-empty" type="button" class="font-label text-label-sm text-light-primary">切换空收藏态</button>
+        </div>
+
+        <div id="fav-list" class="grid grid-cols-2 gap-gutter-md">
+          <a href="../p06-look-detail/P06_Look_Detail.html" class="relative rounded-lg overflow-hidden">
+            <img src="../../images/look_date.jpg" alt="柔雾约会妆" class="w-full h-36 object-cover" />
+            <div class="absolute bottom-gutter-xs left-gutter-xs right-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-hud-glass/65 backdrop-blur-md text-light-on-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">柔雾约会妆</span>
+            </div>
+          </a>
+          <a href="../p08-artist-detail/P08_Artist_Detail.html" class="relative rounded-lg overflow-hidden">
+            <img src="../../images/artist_lin.jpg" alt="林知夏" class="w-full h-36 object-cover" />
+            <div class="absolute bottom-gutter-xs left-gutter-xs right-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-hud-glass/65 backdrop-blur-md text-light-on-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">林知夏 · 化妆师</span>
+            </div>
+          </a>
+        </div>
+
+        <div id="fav-empty" hidden class="p-gutter-lg rounded-xl bg-light-surface-container flex flex-col items-center text-center gap-gutter-sm">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">还没有收藏任何妆容或化妆师</p>
+          <a href="../p03-ai-start/P03_AI_Start.html" class="px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">看看适合你的妆</a>
+        </div>
+      </section>
+
+      <!-- 功能入口列表 -->
+      <section class="flex flex-col gap-gutter-xs">
+        <button id="open-privacy-modal" type="button" class="p-gutter-md rounded-xl bg-light-surface-container flex items-center justify-between text-left">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary">shield_person</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">AI 照片与授权管理</span>
+          </div>
+          <span class="material-symbols-outlined text-light-on-surface-variant">chevron_right</span>
+        </button>
+
+        <a href="../p15-institutions/P15_Institutions.html" class="p-gutter-md rounded-xl bg-light-surface-container flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary">verified</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">专业机构信息与咨询说明</span>
+          </div>
+          <span class="material-symbols-outlined text-light-on-surface-variant">chevron_right</span>
+        </a>
+
+        <a href="../p12-community/P12_Community.html" class="p-gutter-md rounded-xl bg-light-surface-container flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary">auto_stories</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">妆容教程与同城活动</span>
+          </div>
+          <span class="material-symbols-outlined text-light-on-surface-variant">chevron_right</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- AI 照片与授权管理弹窗 -->
+    <div id="privacy-modal" hidden class="fixed inset-0 z-50 bg-hud-glass/60 backdrop-blur-sm flex items-end justify-center p-page-margin">
+      <div class="w-full max-w-md bg-light-surface-container-lowest/95 backdrop-blur-md rounded-xl p-gutter-lg flex flex-col gap-gutter-md shadow-lg border border-light-outline-variant/50">
+        <div class="flex items-center justify-between">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">AI 照片与本地状态管理</h3>
+          <button id="close-privacy-modal" type="button" aria-label="关闭" class="p-gutter-xs text-light-on-surface-variant">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <p id="photo-status-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">当前本地仅保留 1 张临时演示照片，未上传至任何服务器。</p>
+        <button id="clear-local-photo" type="button" class="w-full py-gutter-sm rounded-md bg-accent-ink text-light-on-primary font-label text-label-lg">移除本地临时照片</button>
+      </div>
+    </div>
+
+    <!-- 底部固定导航 -->
+    <nav aria-label="小程序主导航" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-light-surface-container-lowest/85 backdrop-blur-md border-t border-light-outline-variant/60 px-gutter-sm py-gutter-sm shadow-lg">
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" role="tablist" class="grid grid-cols-4 gap-gutter-xs">
+        <a href="../p01-home/P01_Home.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface">
+          <span aria-hidden="true" class="material-symbols-outlined text-headline-md">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">首页</span>
+        </a>
+        <a href="../p02-categories/P02_Categories.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface">
+          <span aria-hidden="true" class="material-symbols-outlined text-headline-md">face_retouching_natural</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">找妆</span>
+        </a>
+        <a href="../p13-orders/P13_Orders.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface">
+          <span aria-hidden="true" class="material-symbols-outlined text-headline-md">receipt_long</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">订单</span>
+        </a>
+        <a href="../p14-profile/P14_Profile.html" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-DEFAULT text-light-primary">
+          <span aria-hidden="true" class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">我的</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var favList = document.getElementById('fav-list');
+      var favEmpty = document.getElementById('fav-empty');
+      document.getElementById('toggle-fav-empty')?.addEventListener('click', function () {
+        var isH = favList.hidden;
+        favList.hidden = !isH;
+        favEmpty.hidden = isH;
+      });
+      var pModal = document.getElementById('privacy-modal');
+      document.getElementById('open-privacy-modal')?.addEventListener('click', function () {
+        if (pModal) pModal.hidden = false;
+      });
+      document.getElementById('close-privacy-modal')?.addEventListener('click', function () {
+        if (pModal) pModal.hidden = true;
+      });
+      document.getElementById('clear-local-photo')?.addEventListener('click', function () {
+        document.getElementById('photo-status-text').textContent = '已清除所有本地临时演示照片。';
+        this.disabled = true;
+        this.textContent = '已清除';
+      });
+    })();
+  </script>
+</body>
+</html>

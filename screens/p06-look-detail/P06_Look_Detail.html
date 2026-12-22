@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P06 妆容预览与详情 · 妆遇深圳</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: "Instrument Sans", "Noto Sans SC", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface-bright text-light-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface-bright flex flex-col relative pb-28">
+
+    <!-- 区块一：全出血妆容预览区 + 悬浮原图/预览切换 -->
+    <section class="relative bg-light-surface-bright">
+      <div class="relative w-full h-[380px] overflow-hidden">
+        <img id="preview-img" src="../../images/look_date.jpg" alt="柔雾约会妆数字人样板" class="w-full h-full object-cover object-top transition-opacity duration-state-change" />
+        <div class="absolute inset-0 bg-gradient-to-b from-hero-top/45 via-transparent to-light-surface-bright"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+          <div class="absolute -top-6 -left-8 w-44 h-24 rounded-full bg-light-surface-container-lowest/20 blur-2xl"></div>
+          <div class="absolute top-10 right-2 w-36 h-20 rounded-full bg-light-inverse-primary/25 blur-2xl"></div>
+        </div>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-light-surface-bright"></div>
+
+        <!-- 顶部返回与来源标签 -->
+        <header class="absolute top-0 left-0 right-0 z-20 px-page-margin pt-gutter-lg flex items-center justify-between">
+          <a href="../p05-ai-result/P05_AI_Result.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-hud-glass/50 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-sm">arrow_back</span>
+            <span data-design-text-token="label-sm">返回</span>
+          </a>
+          <span id="source-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-hud-glass/55 backdrop-blur-md border border-light-on-primary/25 text-light-inverse-primary">AI 效果示意 · 数字人样板</span>
+        </header>
+
+        <!-- 底部单手原图/预览对比切换 + 妆效信息 -->
+        <div class="absolute bottom-gutter-lg left-page-margin right-page-margin z-20 flex items-end justify-between gap-gutter-sm">
+          <div class="px-gutter-md py-gutter-xs rounded-lg bg-hud-glass/80 backdrop-blur-md border border-light-on-primary/20 flex flex-col gap-gutter-xs text-light-on-primary">
+            <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">柔雾约会妆</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary">建议时长 45 分钟 · 示意非真实完妆</span>
+          </div>
+          <div class="inline-flex p-gutter-xs rounded-full bg-hud-glass/65 backdrop-blur-md border border-light-on-primary/25 shrink-0">
+            <button id="btn-original" type="button" class="px-gutter-md py-gutter-xs rounded-full text-light-on-primary font-label text-label-sm">原图</button>
+            <button id="btn-effect" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">预览</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 区块二：暖白留白区 · 浓淡/色系调节与化妆师执行要点 -->
+    <main class="px-page-margin py-section flex flex-col gap-gutter-xl">
+      <!-- 浓淡与唇颊色系调节 -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">试妆微调（演示）</h2>
+          <button id="save-look-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-sm">bookmark_add</span>
+            <span data-design-text-token="label-sm">收藏妆容</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">妆感浓淡</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="tone-btn flex-1 py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">清淡</button>
+              <button type="button" class="tone-btn flex-1 py-gutter-xs rounded-md border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">适中</button>
+              <button type="button" class="tone-btn flex-1 py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">浓郁</button>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">唇颊色系</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="color-btn flex-1 py-gutter-xs rounded-md border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">豆沙玫瑰</button>
+              <button type="button" class="color-btn flex-1 py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">杏桃裸</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 化妆师执行要点 -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">化妆师执行要点</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-md rounded-xl bg-light-surface-container flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">底妆</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">半哑光轻薄粉底，T 区局部定妆</p>
+          </div>
+          <div class="p-gutter-md rounded-xl bg-light-surface-container flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">眼妆</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">低饱和烟粉打底，眼尾平拉细眼线</p>
+          </div>
+          <div class="p-gutter-md rounded-xl bg-light-surface-container flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">眉型</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">自然弧度野生眉，减弱眉峰锐利感</p>
+          </div>
+          <div class="p-gutter-md rounded-xl bg-light-surface-container flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">唇色与发型</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">柔雾玫瑰豆沙唇，可选微卷八字刘海</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 相近风格推荐 -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">相近风格参考</h2>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <a href="../p06-look-detail/P06_Look_Detail.html" class="relative rounded-lg overflow-hidden">
+            <img src="../../images/hero_ai_makeup.jpg" alt="清透通勤妆" class="w-full h-36 object-cover object-top" />
+            <div class="absolute bottom-gutter-xs left-gutter-xs right-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-hud-glass/65 backdrop-blur-md text-light-on-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">清透通勤妆</span>
+            </div>
+          </a>
+          <a href="../p06-look-detail/P06_Look_Detail.html" class="relative rounded-lg overflow-hidden">
+            <img src="../../images/look_cos.jpg" alt="清冷氛围眼妆" class="w-full h-36 object-cover object-top" />
+            <div class="absolute bottom-gutter-xs left-gutter-xs right-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-hud-glass/65 backdrop-blur-md text-light-on-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">清冷氛围眼妆</span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- 轻量提示 -->
+    <div id="toast" hidden class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-gutter-lg py-gutter-sm rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-sm shadow-md whitespace-nowrap"></div>
+
+    <!-- 固定底部主行动栏 -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-light-surface-container-lowest/90 backdrop-blur-md border-t border-light-outline-variant/60 px-page-margin py-gutter-md shadow-lg">
+      <a href="../p07-artist-list/P07_Artist_List.html" class="w-full py-gutter-sm px-gutter-lg rounded-md bg-accent-ink text-light-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm">
+        <span data-design-text-token="label-lg">查看能做这款妆的化妆师</span>
+        <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var img = document.getElementById('preview-img');
+      var badge = document.getElementById('source-badge');
+      var btnOrig = document.getElementById('btn-original');
+      var btnEff = document.getElementById('btn-effect');
+      var toast = document.getElementById('toast');
+
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.hidden = false;
+        setTimeout(function () { toast.hidden = true; }, 1800);
+      }
+
+      btnOrig?.addEventListener('click', function () {
+        if (img) img.src = '../../images/hero_ai_makeup.jpg';
+        if (badge) badge.textContent = '原图示意（未叠加妆效）';
+        btnOrig.className = 'px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm';
+        btnEff.className = 'px-gutter-md py-gutter-xs rounded-full text-light-on-primary font-label text-label-sm';
+      });
+      btnEff?.addEventListener('click', function () {
+        if (img) img.src = '../../images/look_date.jpg';
+        if (badge) badge.textContent = 'AI 效果示意 · 数字人样板';
+        btnEff.className = 'px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm';
+        btnOrig.className = 'px-gutter-md py-gutter-xs rounded-full text-light-on-primary font-label text-label-sm';
+      });
+
+      function bindGroup(sel) {
+        var btns = document.querySelectorAll(sel);
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            btns.forEach(function (x) {
+              x.className = x.className.replace('border-light-primary bg-light-secondary-container text-light-on-secondary-container', 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface');
+            });
+            b.className = b.className.replace('border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface', 'border-light-primary bg-light-secondary-container text-light-on-secondary-container');
+          });
+        });
+      }
+      bindGroup('.tone-btn');
+      bindGroup('.color-btn');
+
+      document.getElementById('save-look-btn')?.addEventListener('click', function () {
+        showToast('已存入本地演示收藏');
+      });
+    })();
+  </script>
+</body>
+</html>

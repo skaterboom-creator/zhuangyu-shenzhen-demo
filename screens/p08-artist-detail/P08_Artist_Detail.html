@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P08 化妆师详情 · 妆遇深圳</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: "Instrument Sans", "Noto Sans SC", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface-bright text-light-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface-bright flex flex-col relative pb-28">
+
+    <!-- 区块一：全出血化妆师头图与悬浮身份信息 -->
+    <section class="relative bg-light-surface-bright">
+      <div class="relative w-full h-72 overflow-hidden">
+        <img src="../../images/artist_lin.jpg" alt="林知夏化妆师" class="w-full h-full object-cover object-top" />
+        <div class="absolute inset-0 bg-gradient-to-b from-hero-top/45 via-transparent to-light-surface-bright"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+          <div class="absolute -top-6 -left-8 w-44 h-24 rounded-full bg-light-surface-container-lowest/20 blur-2xl"></div>
+          <div class="absolute top-8 right-2 w-36 h-20 rounded-full bg-light-inverse-primary/25 blur-2xl"></div>
+        </div>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-light-surface-bright"></div>
+        <header class="absolute top-0 left-0 right-0 z-20 px-page-margin pt-gutter-lg flex items-center justify-between">
+          <a href="../p07-artist-list/P07_Artist_List.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-hud-glass/50 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-sm">arrow_back</span>
+            <span data-design-text-token="label-sm">返回</span>
+          </a>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-hud-glass/50 backdrop-blur-md border border-light-on-primary/25 text-light-inverse-primary">实名认证 (演示)</span>
+        </header>
+
+        <div class="absolute bottom-gutter-lg left-page-margin right-page-margin z-20 px-gutter-md py-gutter-xs rounded-lg bg-hud-glass/80 backdrop-blur-md border border-light-on-primary/20 text-light-on-primary flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">林知夏 · 资深化妆师</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary">可服务区域：南山 / 福田 / 深圳全城 · 5 年从业经验</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 区块二：暖白留白区 · 作品集 + 可选服务 + 档期 + 卫生说明 -->
+    <main class="px-page-margin py-section flex flex-col gap-gutter-xl">
+      <!-- 作品集（明确区分实拍与 AI 示意） -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">代表作品集</h2>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <button type="button" data-img="../../images/look_date.jpg" data-tag="授权实拍 · 柔雾约会妆" class="portfolio-btn relative rounded-lg overflow-hidden text-left">
+            <img src="../../images/look_date.jpg" alt="实拍案例" class="w-full h-40 object-cover" />
+            <div class="absolute bottom-gutter-xs left-gutter-xs right-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-hud-glass/65 backdrop-blur-md text-light-on-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">授权实拍 · 约会妆</span>
+            </div>
+          </button>
+          <button type="button" data-img="../../images/look_cos.jpg" data-tag="授权实拍 · 二次元 COS" class="portfolio-btn relative rounded-lg overflow-hidden text-left">
+            <img src="../../images/look_cos.jpg" alt="COS 实拍" class="w-full h-40 object-cover" />
+            <div class="absolute bottom-gutter-xs left-gutter-xs right-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-hud-glass/65 backdrop-blur-md text-light-on-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">授权实拍 · COS 眼妆</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 服务项目列表（单选，未选时底栏提示） -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">选择服务项目</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">点击选中一项</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" data-name="柔雾约会快妆" data-price="¥268" data-confirm="false" class="svc-option text-left p-gutter-md rounded-xl border border-light-primary bg-light-secondary-container/50 flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">柔雾约会快妆 · 45 分钟</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">含底妆、眼妆、假睫毛及一次性粉扑</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums shrink-0">¥268</span>
+          </button>
+
+          <button type="button" data-name="二次元 COS 角色全妆" data-price="¥358" data-confirm="true" class="svc-option text-left p-gutter-md rounded-xl border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">二次元 COS 角色全妆 · 90 分钟</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container">需确认</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">含角色眼型调整、假发佩戴微调（不含假发修剪）</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">¥358</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 可约时段（演示） -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">今日可约档期（演示）</h2>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" class="slot-btn py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tabular-nums">16:30</button>
+          <button type="button" class="slot-btn py-gutter-sm rounded-md border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-md tabular-nums">18:30</button>
+          <button type="button" class="slot-btn py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tabular-nums">20:00</button>
+        </div>
+      </section>
+
+      <!-- 服务流程与卫生说明 -->
+      <section class="p-gutter-md rounded-xl bg-light-surface-container flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">卫生与服务保障（演示）</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">刷具一客一消毒，提供全新一次性粉扑、唇刷与睫毛刷；用户评价 4.9/5.0（演示数据）。</p>
+      </section>
+    </main>
+
+    <!-- 作品大图查看弹窗 -->
+    <div id="lightbox-modal" hidden class="fixed inset-0 z-50 bg-hud-glass/80 backdrop-blur-sm flex items-center justify-center p-page-margin">
+      <div class="w-full max-w-md bg-light-surface-container-lowest rounded-xl overflow-hidden shadow-lg">
+        <img id="lightbox-img" src="../../images/look_date.jpg" alt="作品大图" class="w-full h-80 object-cover" />
+        <div class="p-gutter-md flex items-center justify-between">
+          <span id="lightbox-tag" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface"></span>
+          <button id="close-lightbox" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-light-surface-container text-light-on-surface font-label text-label-sm">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 固定底栏 -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-light-surface-container-lowest/90 backdrop-blur-md border-t border-light-outline-variant/60 px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md shadow-lg">
+      <div class="flex flex-col">
+        <span id="selected-svc-name" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">柔雾约会快妆 · 18:30</span>
+        <span id="selected-svc-price" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">¥268</span>
+      </div>
+      <a id="book-next-btn" href="../p09-booking-confirm/P09_Booking_Confirm.html?confirm=0" class="px-gutter-xl py-gutter-sm rounded-md bg-accent-ink text-light-on-primary font-label text-label-lg">
+        <span data-design-text-token="label-lg">选择时间并预约</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var svcName = '柔雾约会快妆';
+      var svcSlot = '18:30';
+      var needConfirm = '0';
+      var nameEl = document.getElementById('selected-svc-name');
+      var priceEl = document.getElementById('selected-svc-price');
+      var nextBtn = document.getElementById('book-next-btn');
+
+      document.querySelectorAll('.svc-option').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.svc-option').forEach(function (b) {
+            b.className = 'svc-option text-left p-gutter-md rounded-xl border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between gap-gutter-md';
+          });
+          btn.className = 'svc-option text-left p-gutter-md rounded-xl border border-light-primary bg-light-secondary-container/50 flex items-center justify-between gap-gutter-md';
+          svcName = btn.getAttribute('data-name');
+          needConfirm = btn.getAttribute('data-confirm') === 'true' ? '1' : '0';
+          if (priceEl) priceEl.textContent = btn.getAttribute('data-price');
+          if (nameEl) nameEl.textContent = svcName + ' · ' + svcSlot;
+          if (nextBtn) nextBtn.href = '../p09-booking-confirm/P09_Booking_Confirm.html?confirm=' + needConfirm;
+        });
+      });
+
+      document.querySelectorAll('.slot-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.slot-btn').forEach(function (b) {
+            b.className = 'slot-btn py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tabular-nums';
+          });
+          btn.className = 'slot-btn py-gutter-sm rounded-md border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-md tabular-nums';
+          svcSlot = btn.textContent;
+          if (nameEl) nameEl.textContent = svcName + ' · ' + svcSlot;
+        });
+      });
+
+      var lightbox = document.getElementById('lightbox-modal');
+      document.querySelectorAll('.portfolio-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('lightbox-img').src = btn.getAttribute('data-img');
+          document.getElementById('lightbox-tag').textContent = btn.getAttribute('data-tag');
+          if (lightbox) lightbox.hidden = false;
+        });
+      });
+      document.getElementById('close-lightbox')?.addEventListener('click', function () {
+        if (lightbox) lightbox.hidden = true;
+      });
+    })();
+  </script>
+</body>
+</html>

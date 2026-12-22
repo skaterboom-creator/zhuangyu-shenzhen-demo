@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P15 机构信息与咨询说明 · 妆遇深圳</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: "Instrument Sans", "Noto Sans SC", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface-bright text-light-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface-bright flex flex-col relative pb-12">
+
+    <!-- 区块一：日系暖杏云雾渐变头部 + 合规边界声明 -->
+    <header class="relative bg-gradient-to-b from-hero-top to-hero-mid px-page-margin pt-gutter-lg pb-14 text-light-on-primary flex flex-col gap-gutter-md">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <div class="absolute -top-6 -left-8 w-44 h-24 rounded-full bg-light-surface-container-lowest/20 blur-2xl"></div>
+        <div class="absolute top-4 right-2 w-36 h-20 rounded-full bg-light-inverse-primary/25 blur-2xl"></div>
+        <div class="absolute bottom-1 left-1/3 w-48 h-16 rounded-full bg-light-surface-container-lowest/10 blur-xl"></div>
+      </div>
+      <div class="relative z-10 flex items-center justify-between">
+        <a href="../p14-profile/P14_Profile.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-sm">arrow_back</span>
+          <span data-design-text-token="label-sm">返回</span>
+        </a>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/45 border border-light-on-primary/25">演示资料</span>
+      </div>
+      <div class="relative z-10 flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">专业机构信息</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary">平台仅提供公开信息与独立咨询入口，项目由机构独立提供</p>
+      </div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b from-transparent to-light-surface-bright"></div>
+    </header>
+
+    <!-- 区块二：暖白留白区 · 合规提示与样例机构列表 -->
+    <main class="px-page-margin py-section flex flex-col gap-gutter-lg">
+      <!-- 边界提示 -->
+      <div class="p-gutter-md rounded-xl bg-light-secondary-container/70 border border-light-outline-variant text-light-on-secondary-container">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-pretty">
+          合规说明：医疗相关服务由机构及其专业人员独立负责；本平台妆造 AI 分析仅用于日常美妆参考，不用于疾病诊断或医疗建议。
+        </p>
+      </div>
+
+      <!-- 样例机构 1（资质完整示例） -->
+      <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">深圳示例形象与护肤咨询中心</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0">演示资料</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">登记地址：深圳市南山区深南大道示例大厦 12F · 信息更新：2026-12-01</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">可咨询范围：基础皮肤护理科普、舞台妆前舒缓咨询（演示样例）</p>
+        <div class="pt-gutter-xs flex justify-end">
+          <button id="open-inquiry-btn" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">查看咨询说明（演示）</button>
+        </div>
+      </article>
+
+      <!-- 样例机构 2（资料不完整 -> 机构资质待核验，不提供预约按钮） -->
+      <article class="p-gutter-lg rounded-xl bg-light-surface-container flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">福田示例造型合作点</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant shrink-0">机构资质待核验</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">该样例机构演示资料尚未补充完整，暂不提供咨询或预约入口。</p>
+      </article>
+    </main>
+
+    <!-- 本地演示咨询弹窗（不拨打真实电话、不提交健康资料） -->
+    <div id="inquiry-modal" hidden class="fixed inset-0 z-50 bg-hud-glass/60 backdrop-blur-sm flex items-end justify-center p-page-margin">
+      <div class="w-full max-w-md bg-light-surface-container-lowest/95 backdrop-blur-md rounded-xl p-gutter-lg flex flex-col gap-gutter-md shadow-lg border border-light-outline-variant/50">
+        <div class="flex items-center justify-between">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">独立咨询说明（本地演示）</h3>
+          <button id="close-inquiry-modal" type="button" aria-label="关闭" class="p-gutter-xs text-light-on-surface-variant">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">此弹窗仅用于原型流程演示，不会拨打真实电话，也不会收集或提交任何个人健康资料。</p>
+        <button id="confirm-inquiry-close" type="button" class="w-full py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var modal = document.getElementById('inquiry-modal');
+      document.getElementById('open-inquiry-btn')?.addEventListener('click', function () {
+        if (modal) modal.hidden = false;
+      });
+      [document.getElementById('close-inquiry-modal'), document.getElementById('confirm-inquiry-close')].forEach(function (b) {
+        b?.addEventListener('click', function () { if (modal) modal.hidden = true; });
+      });
+    })();
+  </script>
+</body>
+</html>

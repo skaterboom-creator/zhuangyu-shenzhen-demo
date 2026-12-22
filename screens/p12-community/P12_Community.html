@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P12 社区与教学内容 · 妆遇深圳</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: "Instrument Sans", "Noto Sans SC", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface-bright text-light-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface-bright flex flex-col relative pb-12">
+
+    <!-- 区块一：日系暖杏云雾渐变杂志头部 -->
+    <header class="relative bg-gradient-to-b from-hero-top to-hero-mid px-page-margin pt-gutter-lg pb-14 text-light-on-primary flex flex-col gap-gutter-md">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <div class="absolute -top-6 -left-8 w-44 h-24 rounded-full bg-light-surface-container-lowest/20 blur-2xl"></div>
+        <div class="absolute top-4 right-2 w-36 h-20 rounded-full bg-light-inverse-primary/25 blur-2xl"></div>
+        <div class="absolute bottom-6 left-1/3 w-48 h-16 rounded-full bg-light-surface-container-lowest/15 blur-xl"></div>
+      </div>
+      <div class="relative z-10 flex items-center justify-between">
+        <a href="../p01-home/P01_Home.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-sm">arrow_back</span>
+          <span data-design-text-token="label-sm">返回</span>
+        </a>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/45 border border-light-on-primary/25">同城灵感</span>
+      </div>
+      <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">妆容教程与同城活动</h1>
+      <div class="relative z-10 flex items-center gap-gutter-sm overflow-x-auto">
+        <button type="button" class="comm-tab shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">妆容教程</button>
+        <button type="button" class="comm-tab shrink-0 px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 border border-light-on-primary/25 text-light-on-primary font-label text-label-sm">本周趋势</button>
+        <button type="button" class="comm-tab shrink-0 px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 border border-light-on-primary/25 text-light-on-primary font-label text-label-sm">深圳活动</button>
+      </div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b from-transparent to-light-surface-bright"></div>
+    </header>
+
+    <!-- 区块二：冷冰白留白区 · 杂志风图文详情与找同款入口 -->
+    <main class="px-page-margin py-section flex flex-col gap-gutter-xl">
+      <article class="flex flex-col gap-gutter-md">
+        <div class="relative rounded-xl overflow-hidden shadow-md">
+          <img src="../../images/look_date.jpg" alt="柔雾约会妆教程封面" class="w-full h-64 object-cover" />
+          <div class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/65 backdrop-blur-md text-light-on-primary font-label text-label-sm border border-light-on-primary/20">授权实拍作品</div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">下班 15 分钟改妆：从通勤清透到柔雾约会感</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            无需卸除全脸底妆，只需用吸油纸轻按 T 区后补一层微雾散粉，眼尾叠加低饱和灰粉调，换上豆沙玫瑰唇釉即可完成过渡。
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="fav-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">收藏</button>
+            <button id="share-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">分享风格卡</button>
+          </div>
+          <a href="../p06-look-detail/P06_Look_Detail.html" class="px-gutter-lg py-gutter-sm rounded-md bg-accent-ink text-light-on-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">找同款妆</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- 同城活动推荐 -->
+      <section class="p-gutter-md rounded-xl bg-light-surface-container flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">深圳同城专题 · 演示</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">周末漫展与主题派对约妆指南</h3>
+        </div>
+        <a href="../p02-categories/P02_Categories.html" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">去选妆型</a>
+      </section>
+    </main>
+
+    <div id="toast" hidden class="fixed bottom-12 left-1/2 -translate-x-1/2 z-50 px-gutter-lg py-gutter-sm rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-sm shadow-md whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById('toast');
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.hidden = false;
+        setTimeout(function () { toast.hidden = true; }, 2000);
+      }
+      document.getElementById('fav-btn')?.addEventListener('click', function () {
+        showToast('已收藏到个人灵感库（演示）');
+      });
+      document.getElementById('share-btn')?.addEventListener('click', function () {
+        showToast('已生成风格卡分享链接（不含任何自拍）');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P13 订单列表 · 妆遇深圳</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: "Instrument Sans", "Noto Sans SC", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface-bright text-light-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface-bright flex flex-col relative pb-24">
+
+    <!-- 区块一：日系暖杏云雾渐变订单头与状态筛选 -->
+    <header class="relative bg-gradient-to-b from-hero-top to-hero-mid px-page-margin pt-gutter-lg pb-14 text-light-on-primary flex flex-col gap-gutter-md">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <div class="absolute -top-6 -left-8 w-44 h-24 rounded-full bg-light-surface-container-lowest/20 blur-2xl"></div>
+        <div class="absolute top-4 right-2 w-36 h-20 rounded-full bg-light-inverse-primary/25 blur-2xl"></div>
+        <div class="absolute bottom-6 left-1/3 w-48 h-16 rounded-full bg-light-surface-container-lowest/15 blur-xl"></div>
+      </div>
+      <div class="relative z-10 flex items-center justify-between">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">我的订单</h1>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/45 border border-light-on-primary/25">演示订单</span>
+      </div>
+
+      <div role="tablist" aria-label="订单状态筛选" class="relative z-10 flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs">
+        <button type="button" data-status="all" class="order-tab shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">全部</button>
+        <button type="button" data-status="pending" class="order-tab shrink-0 px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 border border-light-on-primary/25 text-light-on-primary font-label text-label-sm">待确认</button>
+        <button type="button" data-status="upcoming" class="order-tab shrink-0 px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 border border-light-on-primary/25 text-light-on-primary font-label text-label-sm">待服务</button>
+        <button type="button" data-status="done" class="order-tab shrink-0 px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 border border-light-on-primary/25 text-light-on-primary font-label text-label-sm">已完成</button>
+        <button type="button" data-status="cancelled" class="order-tab shrink-0 px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 border border-light-on-primary/25 text-light-on-primary font-label text-label-sm">已取消</button>
+      </div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b from-transparent to-light-surface-bright"></div>
+    </header>
+
+    <!-- 区块二：冷冰白留白区 · 订单列表与空状态 -->
+    <main class="px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+      <!-- 订单 1：待服务 -->
+      <article data-status="upcoming" class="order-card p-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">待服务 · 演示</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">¥268</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <img src="../../images/artist_lin.jpg" alt="林知夏" class="w-12 h-12 rounded-lg object-cover shrink-0" />
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">柔雾约会快妆 · 林知夏</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">今天 18:30 · 南山科技园工作室</span>
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <a href="../p10-order-detail/P10_Order_Detail.html?pending=0" class="px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">查看详情</a>
+        </div>
+      </article>
+
+      <!-- 订单 2：待确认 -->
+      <article data-status="pending" class="order-card p-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">等待化妆师确认</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">¥358</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <img src="../../images/look_cos.jpg" alt="COS 全妆" class="w-12 h-12 rounded-lg object-cover shrink-0" />
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">二次元 COS 角色全妆 · Kira</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">周六 09:30 · 会展中心现场</span>
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <a href="../p10-order-detail/P10_Order_Detail.html?pending=1" class="px-gutter-md py-gutter-xs rounded-md border border-light-outline-variant text-light-on-surface font-label text-label-sm">查看进度</a>
+        </div>
+      </article>
+
+      <!-- 订单 3：已取消（不展示无效的立即核销按钮） -->
+      <article data-status="cancelled" class="order-card p-gutter-md rounded-xl bg-light-surface-container flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">已取消</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">¥39</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">光影美妆舱 · 自助镜位 1 小时</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">已取消演示预约，未产生扣款</span>
+        </div>
+      </article>
+
+      <!-- 空状态（例如“已完成”暂无订单） -->
+      <div id="orders-empty" hidden class="rounded-xl bg-light-surface-container p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-secondary-container text-light-primary">
+          <span class="material-symbols-outlined text-headline-md">receipt_long</span>
+        </span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">该状态下暂无演示订单</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">去看看适合你的妆容或可约化妆师</p>
+        </div>
+        <a href="../p02-categories/P02_Categories.html" class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">去逛逛找妆</a>
+      </div>
+    </main>
+
+    <!-- 底部固定导航 -->
+    <nav aria-label="小程序主导航" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-light-surface-container-lowest/85 backdrop-blur-md border-t border-light-outline-variant/60 px-gutter-sm py-gutter-sm shadow-lg">
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" role="tablist" class="grid grid-cols-4 gap-gutter-xs">
+        <a href="../p01-home/P01_Home.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface">
+          <span aria-hidden="true" class="material-symbols-outlined text-headline-md">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">首页</span>
+        </a>
+        <a href="../p02-categories/P02_Categories.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface">
+          <span aria-hidden="true" class="material-symbols-outlined text-headline-md">face_retouching_natural</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">找妆</span>
+        </a>
+        <a href="../p13-orders/P13_Orders.html" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-DEFAULT text-light-primary">
+          <span aria-hidden="true" class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">订单</span>
+        </a>
+        <a href="../p14-profile/P14_Profile.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface">
+          <span aria-hidden="true" class="material-symbols-outlined text-headline-md">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">我的</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.order-tab');
+      var cards = document.querySelectorAll('.order-card');
+      var empty = document.getElementById('orders-empty');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var status = tab.getAttribute('data-status');
+          tabs.forEach(function (t) {
+            t.className = t === tab
+              ? 'order-tab shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm'
+              : 'order-tab shrink-0 px-gutter-md py-gutter-xs rounded-full bg-hud-glass/45 border border-light-on-primary/25 text-light-on-primary font-label text-label-sm';
+          });
+          var visible = 0;
+          cards.forEach(function (c) {
+            var show = status === 'all' || c.getAttribute('data-status') === status;
+            c.hidden = !show;
+            if (show) visible++;
+          });
+          if (empty) empty.hidden = visible > 0;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
