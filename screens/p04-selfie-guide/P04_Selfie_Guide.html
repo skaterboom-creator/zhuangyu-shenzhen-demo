@@ -128,7 +128,7 @@
         <!-- 实时画布只绘制本机检测到的面部关键点，不使用静态五官占位冒充识别。 -->
         <canvas id="face-tracking-canvas" class="face-tracking-canvas" aria-hidden="true"></canvas>
         <div id="face-tracking-box" class="face-tracking-box" aria-hidden="true">
-          <span id="face-track-label" class="face-track-label">TRACKING · 0 PTS</span>
+          <span id="face-track-label" class="face-track-label">LIVE · 等待关键点</span>
           <i class="bracket"></i><i class="bracket"></i><i class="bracket"></i><i class="bracket"></i>
         </div>
 
@@ -219,6 +219,10 @@
       lastStatus: '',
       detected: false,
       detectionAt: 0,
+      smoothedLandmarks: null,
+      fpsWindowAt: 0,
+      trackedFramesInWindow: 0,
+      trackingFps: 0,
       dead: false,
     };
 
@@ -274,6 +278,38 @@
       resizeCanvas(bounds.width, bounds.height);
       context.clearRect(0, 0, bounds.width, bounds.height);
       box.classList.remove('is-visible');
+      cameraState.smoothedLandmarks = null;
+      cameraState.fpsWindowAt = 0;
+      cameraState.trackedFramesInWindow = 0;
+      cameraState.trackingFps = 0;
+    }
+
+    function smoothLandmarks(points) {
+      const previous = cameraState.smoothedLandmarks;
+      const next = points.map((point, index) => {
+        const old = previous && previous[index];
+        if (!old) return point;
+        const follow = 0.68;
+        return {
+          x: old.x + (point.x - old.x) * follow,
+          y: old.y + (point.y - old.y) * follow,
+          z: old.z + ((point.z || 0) - (old.z || 0)) * follow,
+        };
+      });
+      cameraState.smoothedLandmarks = next;
+      return next;
+    }
+
+    function recordTrackingFrame(now) {
+      if (!cameraState.fpsWindowAt) cameraState.fpsWindowAt = now;
+      cameraState.trackedFramesInWindow += 1;
+      const elapsed = now - cameraState.fpsWindowAt;
+      if (elapsed >= 700) {
+        cameraState.trackingFps = Math.round(cameraState.trackedFramesInWindow * 1000 / elapsed);
+        cameraState.fpsWindowAt = now;
+        cameraState.trackedFramesInWindow = 0;
+      }
+      return cameraState.trackingFps;
     }
 
     function drawFaceLandmarks(points) {
@@ -337,7 +373,7 @@
       box.style.width = `${Math.max(30, right - left)}px`;
       box.style.height = `${Math.max(48, bottom - top)}px`;
       box.classList.add('is-visible');
-      trackLabel.textContent = `LIVE TRACKING · ${points.length} PTS`;
+      trackLabel.textContent = `LIVE · ${cameraState.trackingFps || '…'} FPS · ${points.length} PTS`;
       return true;
     }
 
@@ -347,22 +383,25 @@
         cameraState.lastInference = now;
         try {
           const result = cameraState.landmarker.detectForVideo(video, now);
-          const points = result.faceLandmarks && result.faceLandmarks[0];
-          if (points && drawFaceLandmarks(points)) {
+          const detectedPoints = result.faceLandmarks && result.faceLandmarks[0];
+          if (detectedPoints && detectedPoints.length >= 300) {
+            const points = smoothLandmarks(detectedPoints);
+            recordTrackingFrame(now);
+            drawFaceLandmarks(points);
             cameraState.detected = true;
             cameraState.detectionAt = now;
-            setStatus(`实时追踪中 · ${points.length} 个关键点`, true);
+            setStatus('面部实时追踪中', true);
             guideTitle.textContent = '面部轮廓与五官已实时对齐';
-            guideSub.textContent = '引导线随头部转动和表情变化同步移动';
+            guideSub.textContent = '轻轻转头或微笑，观察引导线同步跟随';
             cameraDescription.textContent = '本机持续跟踪面部关键点，轮廓、眼眉、鼻部与唇线会随面部变化实时更新';
-            modelState.textContent = `实时定位中 · ${points.length} 个关键点 · 本机处理`;
+            modelState.textContent = `实时定位中 · ${cameraState.trackingFps || '…'} FPS · ${points.length} 个关键点 · 本机处理`;
           } else {
             if (now - cameraState.detectionAt > 180) {
               clearTracking();
               setStatus('寻找面部中 · 请正对镜头', false);
               guideTitle.textContent = '请将面部放入取景框';
-              guideSub.textContent = '关键点会在本机定位后实时跟随';
-              modelState.textContent = '模型已就绪 · 正在寻找面部';
+              guideSub.textContent = '找到面部后，轮廓与五官线将同步移动';
+              modelState.textContent = '模型已就绪 · 正在寻找面部 · 画面仅在本机处理';
             }
           }
         } catch (error) {
@@ -428,7 +467,7 @@
         setStatus('摄像头已开启 · 等待面部定位');
         guideTitle.textContent = '正在寻找面部';
         guideSub.textContent = '引导线只会在定位到真实关键点后显示';
-        cameraDescription.textContent = '摄像画面留在本机；检测到人脸后，面部引导线将实时跟随';
+        cameraDescription.textContent = '摄像画面留在本机；轻微转头即可观察关键点线框实时跟随';
         modelState.textContent = '模型就绪 · 等待视频画面';
         requestAnimationFrame(renderFrame);
       } catch (error) {
