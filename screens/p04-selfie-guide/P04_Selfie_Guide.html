@@ -269,6 +269,7 @@
     const standalone = document.getElementById('camera-standalone');
     standalone.href = location.href;
     const cameraUri = new URLSearchParams(location.search);
+    const assetRoot = new URL('../../assets/vision/', location.href);
     document.querySelectorAll('a[href*="P03_AI_Start.html"]').forEach((link) => { link.href = '../p03-ai-start/P03_AI_Start.html?' + cameraUri.toString(); });
     const cameraState = {
       stream: null,
@@ -280,6 +281,8 @@
       processingSince: 0,
       delegate: '',
       triedDelegates: new Set(),
+      assets: null,
+      assetsController: null,
       run: 0,
       lastStatus: '',
       detected: false,
@@ -530,7 +533,10 @@
     async function startCamera() {
       showStandalone(false);
       if (cameraState.stream && cameraState.stream.getVideoTracks().some(track => track.readyState === 'live')) {
-        if (!cameraState.landmarker) cameraState.triedDelegates.clear();
+        if (!cameraState.landmarker) {
+          cameraState.triedDelegates.clear();
+          releaseModelAssets();
+        }
         cameraStartButton.disabled = true;
         cameraStartLabel.textContent = '正在重试';
         try {
@@ -568,6 +574,8 @@
           video: { facingMode: { ideal: 'user' }, width: { ideal: 640 }, height: { ideal: 480 } },
           audio: false,
         });
+        // Request permission immediately and download model assets in parallel.
+        prepareModelAssets();
         cameraRequest.then((lateStream) => {
           if (requestTimedOut || cameraState.dead) lateStream.getTracks().forEach((track) => track.stop());
         }).catch(() => {});
@@ -606,6 +614,7 @@
         await initializeLiveTracking(run);
       } catch (error) {
         if (cameraState.dead || run !== cameraState.run) return;
+        releaseModelAssets();
         console.warn('Camera is unavailable', error);
         if (cameraState.stream) cameraState.stream.getTracks().forEach((track) => track.stop());
         cameraState.stream = null;
@@ -641,6 +650,29 @@
     function closeModel(model = cameraState.landmarker) {
       try { model?.close(); } catch (error) { console.warn('Face model cleanup failed', error); }
       if (model === cameraState.landmarker) cameraState.landmarker = null;
+    }
+
+    function releaseModelAssets() {
+      cameraState.assetsController?.abort();
+      cameraState.assetsController = null;
+      cameraState.assets = null;
+    }
+
+    function prepareModelAssets() {
+      if (cameraState.assets) return cameraState.assets;
+      const controller = new AbortController();
+      cameraState.assetsController = controller;
+      const code = import(new URL('vision_bundle.mjs', assetRoot).href).then(async module => ({
+        FaceLandmarker: module.FaceLandmarker,
+        vision: await module.FilesetResolver.forVisionTasks(new URL('wasm', assetRoot).href),
+      }));
+      const model = fetch(new URL('face_landmarker.task', assetRoot), { signal: controller.signal }).then(async response => {
+        if (!response.ok) throw new Error('Face model GET ' + response.status);
+        return new Uint8Array(await response.arrayBuffer());
+      });
+      cameraState.assets = Promise.all([code, model]);
+      cameraState.assets.catch(() => {});
+      return cameraState.assets;
     }
 
     function showDemoFallback(message) {
@@ -701,7 +733,6 @@
       guideTitle.textContent = recovering ? '正在恢复面部追踪' : '正在加载本机面部模型';
       guideSub.textContent = '首次需要下载约 6 MB，定位到面部后会出现跟随线框';
       modelState.textContent = '相机画面已正常读取 · 关键点模型准备中';
-      const assetRoot = new URL('../../assets/vision/', location.href);
       const mobile = /Android|iPhone|iPad|iPod|MicroMessenger/i.test(navigator.userAgent) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       const modes = mobile ? ['CPU','GPU'] : ['GPU','CPU'];
@@ -711,12 +742,10 @@
         cameraState.triedDelegates.add(delegate);
         try {
           const load = async () => {
-            const { FaceLandmarker, FilesetResolver } = await import(new URL('vision_bundle.mjs', assetRoot).href);
-            if (cameraState.dead || run !== cameraState.run) return null;
-            const vision = await FilesetResolver.forVisionTasks(new URL('wasm', assetRoot).href);
+            const [{ FaceLandmarker, vision }, modelAssetBuffer] = await prepareModelAssets();
             if (cameraState.dead || run !== cameraState.run) return null;
             return FaceLandmarker.createFromOptions(vision, {
-              baseOptions: { modelAssetPath: new URL('face_landmarker.task', assetRoot).href, delegate },
+              baseOptions: { modelAssetBuffer, delegate },
               runningMode: 'VIDEO',
               numFaces: 1,
               minFaceDetectionConfidence: 0.5,
@@ -726,7 +755,7 @@
               outputFacialTransformationMatrixes: false,
             });
           };
-          const model = await withModelTimeout(load(), recovering ? 20000 : 30000);
+          const model = await withModelTimeout(load(), recovering ? 25000 : 45000);
           if (!model) return;
           if (cameraState.dead || run !== cameraState.run) {
             closeModel(model);
@@ -765,6 +794,7 @@
     function stopLiveTracking() {
       cameraState.dead = true;
       cameraState.run++;
+      releaseModelAssets();
       cancelAnimationFrame(cameraState.animationFrame);
       closeModel();
       if (cameraState.stream) cameraState.stream.getTracks().forEach((track) => track.stop());
