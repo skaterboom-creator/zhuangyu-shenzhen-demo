@@ -108,7 +108,7 @@
     @media (max-width: 720px) {
       .app { display: block; }
       .rail { display: none; }
-      .topbar { min-height: 58px; padding: 8px 12px; gap: 8px; }
+      .topbar { display: none; }
       .eyebrow { display: none; }
       .page-title { max-width: 42vw; font-size: 14px; }
       .tools { gap: 5px; }
@@ -116,8 +116,8 @@
       .device-select { display: none; }
       .screen-picker { display: inline-flex; width: 126px; min-height: 33px; font-size: 10px; }
       .page-title { max-width: 25vw; font-size: 12px; }
-      .stage { display: block; min-height: calc(100dvh - 58px); padding: 0; overflow: hidden; background: #172238; }
-      .device { width: 100% !important; max-width: 100%; height: calc(100dvh - 58px); min-height: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #f5f8fc; }
+      .stage { display: block; min-height: 100dvh; padding: 0; overflow: hidden; background: #172238; }
+      .device { width: 100% !important; max-width: 100%; height: 100dvh; min-height: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #f5f8fc; }
       .device-screen { border-radius: 0; }
       .tool-button.secondary { display: none; }
     }
@@ -134,7 +134,7 @@
         <div><p class="brand-title">妆遇深圳</p><p class="brand-sub">微信小程序 · 交互演示</p></div>
       </div>
       <nav id="screen-navigation"></nav>
-      <div class="rail-foot"><strong>演示环境</strong><br>P04 仅在你点击开始后调用本机关键点模型，摄像画面不上传、不保存。其余 AI 结果、订单与支付均为演示数据。</div>
+      <div class="rail-foot"><strong>演示环境</strong><br>相机需主动开启，面部关键点在本机处理。妆容图为虚拟模特样片，预约与支付均为演示。</div>
     </aside>
 
     <section class="workspace">
@@ -158,7 +158,7 @@
       <main class="workspace-main">
         <div class="stage">
           <div class="device" id="device-frame">
-            <div class="device-screen"><iframe id="screen-frame" title="妆遇深圳小程序当前页面"></iframe></div>
+            <div class="device-screen"><iframe id="screen-frame" title="妆遇深圳小程序当前页面" allow="camera"></iframe></div>
           </div>
         </div>
         <aside class="inspector" aria-label="当前演示信息">
@@ -214,16 +214,6 @@
     const inspectorName = document.getElementById('inspector-name');
     const inspectorCopy = document.getElementById('inspector-copy');
     const deviceFrame = document.getElementById('device-frame');
-    const buttonRoutes = {
-      'start-ai-btn': 'p03-ai-start',
-      'direct-find-btn': 'p02-categories',
-      'nearby-space-btn': 'p11-spaces',
-      'quick-orders-btn': 'p13-orders',
-      'hero-categories-btn': 'p02-categories',
-      'open-categories-btn': 'p02-categories',
-      'view-all-categories-btn': 'p02-categories',
-    };
-    const mainTabRoutes = { '首页': 'p01-home', '找妆': 'p02-categories', '订单': 'p13-orders', '我的': 'p14-profile' };
     let activeIndex = 0;
 
     function setActive(index, updateFrame = true) {
@@ -266,30 +256,6 @@
 
     frame.addEventListener('load', () => {
       try {
-        const screenDocument = frame.contentDocument;
-        if (screenDocument && !screenDocument.documentElement.dataset.demoNavigationBound) {
-          screenDocument.documentElement.dataset.demoNavigationBound = 'true';
-          screenDocument.addEventListener('click', (event) => {
-            const target = event.target && event.target.nodeType === 1 ? event.target : null;
-            if (!target) return;
-            const button = target.closest('button');
-            if (!button) return;
-
-            let destination = buttonRoutes[button.id];
-            if (!destination && button.closest('nav[aria-label="小程序主导航"]')) {
-              const label = button.querySelector('[data-design-text-token="label-sm"]')?.textContent.trim();
-              destination = mainTabRoutes[label];
-            }
-            if (!destination) return;
-
-            event.preventDefault();
-            event.stopPropagation();
-            event.stopImmediatePropagation();
-            const nextIndex = screens.findIndex((item) => item.id === destination);
-            if (nextIndex >= 0) setActive(nextIndex);
-          }, true);
-        }
-
         const path = frame.contentWindow.location.pathname;
         const matchedIndex = screens.findIndex((item) => path.endsWith('/' + item.file));
         if (matchedIndex !== -1 && matchedIndex !== activeIndex) setActive(matchedIndex, false);

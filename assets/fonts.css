@@ -1,0 +1,7 @@
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url('./fonts/instrument-sans-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url('./fonts/instrument-sans-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Red Hat Text';font-style:normal;font-weight:600;font-display:swap;src:url('./fonts/red-hat-text-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Red Hat Text';font-style:normal;font-weight:700;font-display:swap;src:url('./fonts/red-hat-text-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Source Code Pro';font-style:normal;font-weight:600;font-display:swap;src:url('./fonts/source-code-pro-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Material Symbols Outlined';font-style:normal;font-weight:100 700;font-display:block;src:url('./fonts/material-symbols-outlined.woff2') format('woff2')}.material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:24px;line-height:1;text-transform:none;letter-spacing:normal;word-wrap:normal;white-space:nowrap;direction:ltr;font-feature-settings:'liga';-webkit-font-smoothing:antialiased}
+body{font-family:'Instrument Sans','PingFang SC','Microsoft YaHei',system-ui,sans-serif} .camera-view{aspect-ratio:4/5}.camera-view video{transform:scaleX(-1)} .face-track-label{font-variant-numeric:tabular-nums}

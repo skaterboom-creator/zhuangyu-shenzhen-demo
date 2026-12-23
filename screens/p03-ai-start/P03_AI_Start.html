@@ -1,16 +1,13 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<!DOCTYPE html><html lang="zh-CN"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>P03 AI 选妆开始 · 妆遇深圳</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config" src="../../tailwind.config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/stitch.css"><link rel="stylesheet" href="../../assets/fonts.css">
+
+
+
+
+
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
@@ -77,7 +74,7 @@
           </div>
           <div class="flex flex-col gap-gutter-xs">
             <label for="finish-time" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">最晚完成时间</label>
-            <input id="finish-time" type="text" value="上午 09:30 前" class="rounded-md border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm" />
+            <input id="finish-time" type="text" value="上午 09:30 前" class="rounded-md border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm">
           </div>
         </div>
       </section>
@@ -138,50 +135,70 @@
     </div>
   </div>
 
-  <script>
-    (function () {
-      var selectedScene = '约会';
-      var complexFields = document.getElementById('complex-fields');
-      var sceneError = document.getElementById('scene-error');
-
-      function bindSingleGroup(selector) {
-        var btns = document.querySelectorAll(selector);
-        btns.forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            btns.forEach(function (b) {
-              b.className = b.className
-                .replace('border-light-primary bg-light-secondary-container text-light-on-secondary-container', 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface');
-            });
-            btn.className = btn.className
-              .replace('border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface', 'border-light-primary bg-light-secondary-container text-light-on-secondary-container');
-          });
+  <script>(function () {
+  var params = new URLSearchParams(location.search);
+  var sceneError = document.getElementById('scene-error');
+  var complexFields = document.getElementById('complex-fields');
+  var selectedScene = Array.from(document.querySelectorAll('.scene-btn')).find(function (b) {
+    return b.getAttribute('data-scene') === params.get('sceneLabel');
+  }) || document.querySelector('.scene-btn.border-light-primary') || document.querySelector('.scene-btn');
+  function bindSingleGroup(selector) {
+    var btns = document.querySelectorAll(selector);
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        btns.forEach(function (b) {
+          b.className = b.className.replace('border-light-primary bg-light-secondary-container text-light-on-secondary-container', 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface');
         });
-      }
-
-      bindSingleGroup('.finish-btn');
-      bindSingleGroup('.time-btn');
-      bindSingleGroup('.budget-btn');
-      bindSingleGroup('.area-btn');
-
-      document.querySelectorAll('.scene-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('.scene-btn').forEach(function (b) {
-            b.className = 'scene-btn py-gutter-sm px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm';
-          });
-          btn.className = 'scene-btn py-gutter-sm px-gutter-sm rounded-md border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm';
-          selectedScene = btn.getAttribute('data-scene');
-          if (sceneError) sceneError.hidden = true;
-          if (complexFields) complexFields.hidden = btn.getAttribute('data-complex') !== 'true';
-        });
+        btn.className = btn.className.replace('border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface', 'border-light-primary bg-light-secondary-container text-light-on-secondary-container');
       });
-
-      document.getElementById('continue-btn')?.addEventListener('click', function (e) {
-        if (!selectedScene) {
-          e.preventDefault();
-          if (sceneError) sceneError.hidden = false;
-        }
+    });
+  }
+  function restore(selector, text) {
+    if (!text) return;
+    Array.from(document.querySelectorAll(selector)).find(function (b) { return b.textContent.trim() === text; })?.click();
+  }
+  document.querySelectorAll('.scene-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.scene-btn').forEach(function (b) {
+        b.className = 'scene-btn py-gutter-sm px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm';
       });
-    })();
-  </script>
-</body>
-</html>
+      btn.className = 'scene-btn py-gutter-sm px-gutter-sm rounded-md border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm';
+      selectedScene = btn;
+      if (sceneError) sceneError.hidden = true;
+      if (complexFields) complexFields.hidden = btn.getAttribute('data-complex') !== 'true';
+    });
+  });
+  bindSingleGroup('.finish-btn');
+  bindSingleGroup('.time-btn');
+  bindSingleGroup('.budget-btn');
+  bindSingleGroup('.area-btn');
+  if (selectedScene) selectedScene.click();
+  if (params.has('people')) document.getElementById('people-count').value=params.get('people');
+  if (params.has('finishTime')) document.getElementById('finish-time').value=params.get('finishTime');
+  restore('.finish-btn', params.get('styleLabel'));
+  restore('.time-btn', params.get('when'));
+  restore('.budget-btn', params.get('budget'));
+  restore('.area-btn', params.get('area'));
+  document.getElementById('continue-btn')?.addEventListener('click', function (event) {
+    event.preventDefault();
+    if (!selectedScene) { event.preventDefault(); if (sceneError) sceneError.hidden = false; return; }
+    var sceneLabel = selectedScene.getAttribute('data-scene');
+    var styleLabel = document.querySelector('.finish-btn.border-light-primary')?.textContent.trim() || '自然上镜';
+    var scene = ['日常', '面试'].includes(sceneLabel) ? 'work' : (sceneLabel === '约会' ? 'date' : 'event');
+    var style = ['清透', '自然上镜'].includes(styleLabel) ? 'fresh' : (['精致', '角色还原'].includes(styleLabel) ? 'defined' : 'soft');
+    var query = new URLSearchParams();
+    query.set('scene', scene); query.set('style', style);
+    query.set('sceneLabel', sceneLabel); query.set('styleLabel', styleLabel);
+    query.set('when', document.querySelector('.time-btn.border-light-primary')?.textContent.trim() || '');
+    query.set('budget', document.querySelector('.budget-btn.border-light-primary')?.textContent.trim() || '');
+    query.set('area', document.querySelector('.area-btn.border-light-primary')?.textContent.trim() || '深圳 · 全城');
+    var people = document.getElementById('people-count'), finish = document.getElementById('finish-time');
+    if (people) query.set('people', people.value);
+    if (finish) query.set('finishTime', finish.value);
+    location.href = '../p04-selfie-guide/P04_Selfie_Guide.html?' + query.toString();
+  });
+})();</script>
+
+
+<script src="../../assets/demo-flow.js"></script>
+</body></html>

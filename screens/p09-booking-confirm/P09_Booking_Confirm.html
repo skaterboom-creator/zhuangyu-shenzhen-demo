@@ -1,16 +1,13 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<!DOCTYPE html><html lang="zh-CN"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>P09 预约确认 · 妆遇深圳</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config" src="../../tailwind.config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/stitch.css"><link rel="stylesheet" href="../../assets/fonts.css">
+
+
+
+
+
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
@@ -35,7 +32,7 @@
         <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/45 border border-light-on-primary/25">演示预约</span>
       </div>
       <div class="relative z-10 flex items-center gap-gutter-md">
-        <img src="../../images/artist_lin.jpg" alt="林知夏" class="w-14 h-14 rounded-lg object-cover border border-light-on-primary/30" />
+        <img src="../../images/artist_lin.jpg" alt="林知夏" class="w-14 h-14 rounded-lg object-cover border border-light-on-primary/30">
         <div class="flex flex-col gap-gutter-xs">
           <h1 data-design-text-token="headline-md" class="font-headline text-headline-md">核对预约信息</h1>
           <span id="confirm-svc-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary">林知夏 · 柔雾约会快妆（45 分钟）</span>
@@ -61,11 +58,11 @@
       <section class="p-gutter-md rounded-xl bg-light-surface-container flex flex-col gap-gutter-sm">
         <div class="flex items-center justify-between">
           <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">预约时间</span>
-          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">2026-12-22 18:30</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums" id="booking-time">今天 18:30</span>
         </div>
         <div class="flex items-center justify-between">
           <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">服务地点</span>
-          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">南山区科技园南区 · 光影工作室</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface" id="booking-place">南山区科技园南区 · 光影工作室</span>
         </div>
       </section>
 
@@ -112,32 +109,8 @@
     </div>
   </div>
 
-  <script>
-    (function () {
-      var isConfirm = window.location.search.indexOf('confirm=1') !== -1;
-      var base = isConfirm ? 358 : 268;
-      var submitBtn = document.getElementById('submit-booking-btn');
-      if (isConfirm) {
-        document.getElementById('confirm-svc-summary').textContent = '林知夏 · 二次元 COS 角色全妆（需确认）';
-        document.getElementById('base-price').textContent = '¥358';
-        document.getElementById('total-price').textContent = '¥358';
-        document.getElementById('bottom-total').textContent = '¥358';
-        if (submitBtn) submitBtn.href = '../p10-order-detail/P10_Order_Detail.html?pending=1';
-      }
 
-      document.querySelectorAll('.way-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('.way-btn').forEach(function (b) {
-            b.className = 'way-btn py-gutter-sm px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm';
-          });
-          btn.className = 'way-btn py-gutter-sm px-gutter-md rounded-md border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm';
-          var fee = parseInt(btn.getAttribute('data-fee') || '0', 10);
-          document.getElementById('extra-fee').textContent = '¥' + fee;
-          document.getElementById('total-price').textContent = '¥' + (base + fee);
-          document.getElementById('bottom-total').textContent = '¥' + (base + fee);
-        });
-      });
-    })();
-  </script>
-</body>
-</html>
+
+
+<script src="../../assets/demo-flow.js"></script>
+</body></html>

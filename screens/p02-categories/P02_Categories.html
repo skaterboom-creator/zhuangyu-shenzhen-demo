@@ -1,16 +1,13 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<!DOCTYPE html><html lang="zh-CN"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>P02 找妆分类与列表 · 妆遇深圳</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config" src="../../tailwind.config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/stitch.css"><link rel="stylesheet" href="../../assets/fonts.css">
+
+
+
+
+
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
       display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
@@ -87,7 +84,7 @@
       <div id="service-list" class="flex flex-col gap-gutter-lg">
         <!-- 服务 1：林知夏 -->
         <article data-cat="日常快妆,二次元 COS,写真拍摄" data-mode="到店,上门" class="service-card anim-fade-up relative rounded-xl overflow-hidden shadow-md">
-          <img src="../../images/artist_lin.jpg" alt="林知夏作品实拍" class="w-full h-56 object-cover" />
+          <img src="../../images/artist_lin.jpg" alt="林知夏作品实拍" class="w-full h-56 object-cover">
           <div class="absolute inset-0 bg-gradient-to-t from-hud-glass/75 via-transparent to-transparent"></div>
           <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between gap-gutter-sm">
             <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/65 backdrop-blur-md border border-light-on-primary/20 text-light-on-primary">南山 1.2km · 今日 18:30</span>
@@ -109,7 +106,7 @@
 
         <!-- 服务 2：光影美妆舱 -->
         <article data-cat="日常快妆,宴会活动,二次元 COS" data-mode="自助空间" class="service-card anim-fade-up relative rounded-xl overflow-hidden shadow-md">
-          <img src="../../images/space_nanshan.jpg" alt="光影美妆舱自助空间" class="w-full h-52 object-cover" />
+          <img src="../../images/space_nanshan.jpg" alt="光影美妆舱自助空间" class="w-full h-52 object-cover">
           <div class="absolute inset-0 bg-gradient-to-t from-hud-glass/75 via-transparent to-transparent"></div>
           <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between gap-gutter-sm">
             <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/65 backdrop-blur-md border border-light-on-primary/20 text-light-on-primary">科技园 0.8km · 自助镜位</span>
@@ -129,7 +126,7 @@
 
         <!-- 服务 3：苏晚晴新娘跟妆 -->
         <article data-cat="新娘婚礼,宴会活动,汉服古风" data-mode="上门,活动现场" class="service-card anim-fade-up relative rounded-xl overflow-hidden shadow-md">
-          <img src="../../images/look_date.jpg" alt="新娘与宴会妆实拍" class="w-full h-56 object-cover" />
+          <img src="../../images/look_date.jpg" alt="新娘与宴会妆实拍" class="w-full h-56 object-cover">
           <div class="absolute inset-0 bg-gradient-to-t from-hud-glass/75 via-transparent to-transparent"></div>
           <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between gap-gutter-sm">
             <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/65 backdrop-blur-md border border-light-on-primary/20 text-light-on-primary">福田 · 全城上门</span>
@@ -149,7 +146,7 @@
 
         <!-- 服务 4：Kira 舞台与特效 -->
         <article data-cat="舞台演出,夜店派对,影视特效,二次元 COS" data-mode="到店,活动现场" class="service-card anim-fade-up relative rounded-xl overflow-hidden shadow-md">
-          <img src="../../images/look_cos.jpg" alt="Kira 主题妆实拍" class="w-full h-52 object-cover" />
+          <img src="../../images/look_cos.jpg" alt="Kira 主题妆实拍" class="w-full h-52 object-cover">
           <div class="absolute inset-0 bg-gradient-to-t from-hud-glass/75 via-transparent to-transparent"></div>
           <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between gap-gutter-sm">
             <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/65 backdrop-blur-md border border-light-on-primary/20 text-light-on-primary">会展中心 2.1km</span>
@@ -216,7 +213,7 @@
           <span data-design-text-token="label-sm" class="font-label text-label-sm">首页</span>
         </a>
         <a href="../p02-categories/P02_Categories.html" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-DEFAULT text-light-primary">
-          <span aria-hidden="true" class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">face_retouching_natural</span>
+          <span aria-hidden="true" class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">face_retouching_natural</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">找妆</span>
         </a>
         <a href="../p13-orders/P13_Orders.html" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface">
@@ -314,5 +311,7 @@
       });
     })();
   </script>
-</body>
-</html>
+
+
+<script src="../../assets/demo-flow.js"></script>
+</body></html>

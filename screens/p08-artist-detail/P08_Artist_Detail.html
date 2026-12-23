@@ -1,16 +1,13 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<!DOCTYPE html><html lang="zh-CN"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>P08 化妆师详情 · 妆遇深圳</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config" src="../../tailwind.config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/stitch.css"><link rel="stylesheet" href="../../assets/fonts.css">
+
+
+
+
+
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
@@ -23,7 +20,7 @@
     <!-- 区块一：全出血化妆师头图与悬浮身份信息 -->
     <section class="relative bg-light-surface-bright">
       <div class="relative w-full h-72 overflow-hidden">
-        <img src="../../images/artist_lin.jpg" alt="林知夏化妆师" class="w-full h-full object-cover object-top" />
+        <img src="../../images/artist_lin.jpg" alt="林知夏化妆师" class="w-full h-full object-cover object-top">
         <div class="absolute inset-0 bg-gradient-to-b from-hero-top/45 via-transparent to-light-surface-bright"></div>
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
           <div class="absolute -top-6 -left-8 w-44 h-24 rounded-full bg-light-surface-container-lowest/20 blur-2xl"></div>
@@ -52,13 +49,13 @@
         <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">代表作品集</h2>
         <div class="grid grid-cols-2 gap-gutter-md">
           <button type="button" data-img="../../images/look_date.jpg" data-tag="授权实拍 · 柔雾约会妆" class="portfolio-btn relative rounded-lg overflow-hidden text-left">
-            <img src="../../images/look_date.jpg" alt="实拍案例" class="w-full h-40 object-cover" />
+            <img src="../../images/look_date.jpg" alt="实拍案例" class="w-full h-40 object-cover">
             <div class="absolute bottom-gutter-xs left-gutter-xs right-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-hud-glass/65 backdrop-blur-md text-light-on-primary">
               <span data-design-text-token="label-sm" class="font-label text-label-sm">授权实拍 · 约会妆</span>
             </div>
           </button>
           <button type="button" data-img="../../images/look_cos.jpg" data-tag="授权实拍 · 二次元 COS" class="portfolio-btn relative rounded-lg overflow-hidden text-left">
-            <img src="../../images/look_cos.jpg" alt="COS 实拍" class="w-full h-40 object-cover" />
+            <img src="../../images/look_cos.jpg" alt="COS 实拍" class="w-full h-40 object-cover">
             <div class="absolute bottom-gutter-xs left-gutter-xs right-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-hud-glass/65 backdrop-blur-md text-light-on-primary">
               <span data-design-text-token="label-sm" class="font-label text-label-sm">授权实拍 · COS 眼妆</span>
             </div>
@@ -115,7 +112,7 @@
     <!-- 作品大图查看弹窗 -->
     <div id="lightbox-modal" hidden class="fixed inset-0 z-50 bg-hud-glass/80 backdrop-blur-sm flex items-center justify-center p-page-margin">
       <div class="w-full max-w-md bg-light-surface-container-lowest rounded-xl overflow-hidden shadow-lg">
-        <img id="lightbox-img" src="../../images/look_date.jpg" alt="作品大图" class="w-full h-80 object-cover" />
+        <img id="lightbox-img" src="../../images/look_date.jpg" alt="作品大图" class="w-full h-80 object-cover">
         <div class="p-gutter-md flex items-center justify-between">
           <span id="lightbox-tag" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface"></span>
           <button id="close-lightbox" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-light-surface-container text-light-on-surface font-label text-label-sm">关闭</button>
@@ -182,5 +179,33 @@
       });
     })();
   </script>
-</body>
-</html>
+
+
+
+<script>
+(function(){var look=new URLSearchParams(location.search).get('look')||'thai';var params='?look='+encodeURIComponent(look);document.querySelectorAll('a[href*="p07-artist-list/"]').forEach(function(a){a.href=a.href.split('?')[0]+params;});var book=document.getElementById('book-next-btn');if(book)book.addEventListener('click',function(){var base=this.href.split('&look=')[0];this.href=base+'&look='+encodeURIComponent(look);});})();
+</script>
+<script>
+(function(){
+  var key=new URLSearchParams(location.search).get('look')||'thai';
+  var data={
+    thai:{name:'轻泰氛围感日常妆',time:'45 分钟',price:'¥268',desc:'奶咖暖棕眼妆、柔雾玫瑰唇，含底妆与基础眼妆'},
+    peach:{name:'清透蜜桃原生感',time:'40 分钟',price:'¥268',desc:'柔和粉棕眼妆与蜜桃唇颊，含底妆与基础眼妆'},
+    smoky:{name:'冷调猫系烟熏妆',time:'60 分钟',price:'¥268',desc:'冷棕灰晕染与上扬眼线，含底妆与基础眼妆'}
+  };
+  var d=data[key]||data.thai;
+  var first=document.querySelector('.svc-option');
+  if(first){
+    first.setAttribute('data-name',d.name);
+    first.setAttribute('data-price',d.price);
+    var title=first.querySelector('h3');
+    var desc=first.querySelector('span[data-design-text-token="body-sm"]');
+    var price=first.querySelector('span.tabular-nums');
+    if(title)title.textContent=d.name+' · '+d.time;
+    if(desc)desc.textContent=d.desc;
+    if(price)price.textContent=d.price;
+    first.click();
+  }
+})();
+</script><script src="../../assets/demo-flow.js"></script>
+</body></html>

@@ -1,16 +1,13 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<!DOCTYPE html><html lang="zh-CN"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>P07 化妆师与服务列表 · 妆遇深圳</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config" src="../../tailwind.config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/stitch.css"><link rel="stylesheet" href="../../assets/fonts.css">
+
+
+
+
+
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
@@ -36,11 +33,11 @@
       </div>
 
       <div class="relative z-10 flex flex-col gap-gutter-xs">
-        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-primary">柔雾约会妆 · 可约服务</h1>
+        <h1 id="selected-look-title" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-primary">柔雾约会妆 · 可约服务</h1>
         <div class="flex flex-wrap items-center gap-gutter-xs">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-hud-glass/50 backdrop-blur-md border border-light-on-primary/25">深圳全城</span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-hud-glass/50 backdrop-blur-md border border-light-on-primary/25">今天晚上</span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-hud-glass/50 backdrop-blur-md border border-light-on-primary/25">1 人</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-hud-glass/50 backdrop-blur-md border border-light-on-primary/25" id="artist-area">深圳全城</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-hud-glass/50 backdrop-blur-md border border-light-on-primary/25" id="artist-when">今天晚上</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-hud-glass/50 backdrop-blur-md border border-light-on-primary/25" id="artist-people">1 人</span>
         </div>
       </div>
       <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b from-transparent to-light-surface-bright"></div>
@@ -60,7 +57,7 @@
       <div class="flex flex-col gap-gutter-lg">
         <!-- 化妆师 1：林知夏（可直接预约） -->
         <article data-mode="store,home" class="artist-item relative rounded-xl overflow-hidden shadow-md">
-          <img src="../../images/artist_lin.jpg" alt="林知夏作品" class="w-full h-56 object-cover" />
+          <img src="../../images/artist_lin.jpg" alt="林知夏作品" class="w-full h-56 object-cover">
           <div class="absolute inset-0 bg-gradient-to-t from-hud-glass/80 via-transparent to-transparent"></div>
           <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between">
             <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/65 backdrop-blur-md text-light-on-primary border border-light-on-primary/20">南山科技园 1.2km</span>
@@ -69,7 +66,7 @@
           <div class="absolute bottom-gutter-sm left-gutter-sm right-gutter-sm p-gutter-md rounded-lg bg-hud-glass/65 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary flex items-end justify-between gap-gutter-sm">
             <div class="flex flex-col gap-gutter-xs">
               <h2 data-design-text-token="title-md" class="font-title text-title-md">林知夏 · 4.9分 (演示)</h2>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/90">擅长柔雾约会妆 · 到店 / 上门可选</p>
+              <p id="selected-look-service" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/90">擅长柔雾约会妆 · 到店 / 上门可选</p>
               <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">¥268起</span>
             </div>
             <a href="../p08-artist-detail/P08_Artist_Detail.html" class="px-gutter-md py-gutter-sm rounded-md bg-accent-ink text-light-on-primary font-label text-label-sm shrink-0">
@@ -78,9 +75,9 @@
           </div>
         </article>
 
-        <!-- 化妆师 2：陈念（档期未同步 -> 需确认） -->
+        <!-- 化妆师 2：陈念，档期需确认 -->
         <article data-mode="home" class="artist-item relative rounded-xl overflow-hidden shadow-md">
-          <img src="../../images/look_date.jpg" alt="陈念作品" class="w-full h-52 object-cover" />
+          <img src="../../images/look_date.jpg" alt="陈念作品" class="w-full h-52 object-cover">
           <div class="absolute inset-0 bg-gradient-to-t from-hud-glass/80 via-transparent to-transparent"></div>
           <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between">
             <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/65 backdrop-blur-md text-light-on-primary border border-light-on-primary/20">福田中心区 · 仅上门</span>
@@ -101,7 +98,7 @@
         <!-- 门店镜位协同入口 -->
         <article data-mode="store" class="artist-item p-gutter-md rounded-xl bg-light-surface-container flex items-center justify-between gap-gutter-md border border-light-outline-variant">
           <div class="flex items-center gap-gutter-md min-w-0">
-            <img src="../../images/space_nanshan.jpg" alt="光影美妆舱" class="w-16 h-16 rounded-lg object-cover shrink-0" />
+            <img src="../../images/space_nanshan.jpg" alt="光影美妆舱" class="w-16 h-16 rounded-lg object-cover shrink-0">
             <div class="flex flex-col gap-gutter-xs min-w-0">
               <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">光影美妆舱 · 到店点</h2>
               <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">南山 0.8km · 支持化妆师驻店或自助</span>
@@ -140,5 +137,11 @@
       });
     })();
   </script>
-</body>
-</html>
+
+
+
+<script>
+(function(){var look=(new URLSearchParams(location.search).get('look')||'thai');var data={thai:['轻泰氛围感日常妆','擅长轻泰氛围感日常妆 · 到店 / 上门可选'],peach:['清透蜜桃原生感','擅长清透蜜桃原生感 · 到店 / 上门可选'],smoky:['冷调猫系烟熏妆','擅长冷调猫系烟熏妆 · 到店 / 上门可选']};var d=data[look]||data.thai;var title=document.getElementById('selected-look-title');var service=document.getElementById('selected-look-service');if(title)title.textContent=d[0]+' · 可约服务';if(service)service.textContent=d[1];document.querySelectorAll('a[href*="p08-artist-detail/"],a[href*="p06-look-detail/P06_Look_Detail.html"]').forEach(function(a){a.href=a.href.split('?')[0]+'?look='+encodeURIComponent(look);});})();
+</script>
+<script src="../../assets/demo-flow.js"></script>
+</body></html>

@@ -1,181 +1,123 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>P05 AI 分析结果 · 妆遇深圳</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config" src="../../tailwind.config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
-    [hidden] { display: none !important; }
-    body { font-family: "Instrument Sans", "Noto Sans SC", sans-serif; }
-    @keyframes editorialFadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P05 AI 分析结果 · 妆遇深圳</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f3;color:#19273b;font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}.phone{width:390px;max-width:100%;min-height:100vh;margin:auto;background:#f7f6f3;padding-bottom:88px}.top{height:54px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;background:#fff}.back{color:#35527a;font-size:22px;text-decoration:none}.title{font-size:14px;font-weight:700;letter-spacing:.2px}.help{font-size:11px;color:#70819a}
+.hero{height:176px;padding:24px 22px 22px;position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 90% 0%,rgba(255,255,255,.42),transparent 35%),linear-gradient(125deg,#83b6f1 0%,#689ce4 50%,#9bbce8 100%)}.hero:after{content:"";position:absolute;width:200px;height:120px;right:-30px;bottom:-62px;background:rgba(255,255,255,.18);filter:blur(28px);border-radius:50%}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:700;color:#eef6ff}.hero h1{position:relative;z-index:1;margin:13px 0 5px;font-size:24px;line-height:1.2;letter-spacing:.2px}.hero p{position:relative;z-index:1;margin:0;font-size:11px;color:#f1f6ff}.demo{position:absolute;z-index:2;right:18px;top:20px;padding:6px 9px;border:1px solid rgba(255,255,255,.55);border-radius:30px;background:rgba(255,255,255,.19);backdrop-filter:blur(10px);font-size:10px;color:#fff}.hero-mark{position:absolute;right:30px;bottom:0;width:110px;height:119px;opacity:.55}
+main{padding:16px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:9px}.summary-card{padding:13px 13px 12px;background:rgba(255,255,255,.76);border:1px solid rgba(200,211,226,.7);border-radius:14px}.sum-label{font-size:10px;color:#7d8ba0;letter-spacing:.4px}.sum-value{font-size:13px;font-weight:700;margin-top:5px;color:#263b58}.sum-foot{font-size:10px;color:#9aa4b2;margin-top:4px}
+.recommend{margin-top:19px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}.section-head h2{font-size:15px;margin:0;font-weight:750}.section-head span{font-size:10px;color:#7e8da2}.look-photo{position:relative;width:100%;height:418px;border-radius:17px;overflow:hidden;background:#e8e5e0}.look-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 18%;transition:opacity .18s ease}.photo-wash{position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(21,27,37,.72))}.photo-top{position:absolute;left:13px;right:13px;top:13px;display:flex;justify-content:space-between;align-items:center}.photo-tag{font-size:10px;color:#fff;padding:6px 9px;border:1px solid rgba(255,255,255,.46);background:rgba(29,48,77,.22);backdrop-filter:blur(12px);border-radius:20px}.photo-bottom{position:absolute;left:17px;right:17px;bottom:17px;color:#fff}.look-name{font-size:20px;font-weight:750;letter-spacing:.2px}.look-sub{font-size:10px;color:rgba(255,255,255,.88);margin-top:5px}.look-meta{display:flex;gap:6px;margin-top:10px}.look-meta span{font-size:10px;padding:5px 8px;border:1px solid rgba(255,255,255,.32);border-radius:15px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+.look-switch{display:flex;gap:7px;margin-top:9px}.look-btn{flex:1;min-width:0;border:1px solid #e6e8eb;background:rgba(255,255,255,.8);color:#61718a;border-radius:10px;padding:9px 5px;font-size:10px;line-height:1.35;cursor:pointer}.look-btn strong{display:block;font-size:10px;font-weight:650}.look-btn.active{border-color:#6d99d7;background:#edf4ff;color:#245895;box-shadow:inset 0 0 0 1px rgba(102,149,214,.1)}
+.details{margin-top:17px}.detail-title{font-size:14px;font-weight:750;margin:0 2px 8px}.fold{background:rgba(255,255,255,.76);border:1px solid #e8e9eb;border-radius:12px;margin-top:7px;overflow:hidden}.fold summary{list-style:none;padding:13px 13px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:11px;font-weight:700}.fold summary::-webkit-details-marker{display:none}.fold summary:after{content:"＋";font-size:16px;font-weight:400;color:#7c95b7}.fold[open] summary:after{content:"−"}.fold-content{padding:0 13px 13px;font-size:10px;color:#64748a;line-height:1.65}.fold-content p{margin:0 0 7px}.data-tag{font-size:9px;color:#9a6c48;background:#fff3e9;padding:4px 7px;border-radius:9px;margin-left:6px;font-weight:550}
+.skin-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.skin-tags span{padding:5px 7px;border-radius:7px;background:#f2f4f7;color:#65748a;font-size:10px}
+.note{font-size:10px;color:#8691a0;line-height:1.5;margin:10px 3px 0}.bottom{position:fixed;z-index:20;bottom:0;left:50%;transform:translateX(-50%);width:min(390px,100%);padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(250,249,247,.92);backdrop-filter:blur(14px);border-top:1px solid rgba(212,217,224,.7)}.cta{display:block;text-align:center;text-decoration:none;border-radius:12px;background:#172b48;color:#fff;padding:13px 12px;font-size:12px;font-weight:700;letter-spacing:.15px}.cta small{font-size:10px;font-weight:500;color:#dce6f5;margin-left:5px}
+@media(max-width:360px){.look-name{font-size:18px}.look-btn{font-size:9px}.look-photo{height:390px}}
+</style><style>
+#skin-options button{border:1px solid #d9e0eb;border-radius:999px;background:rgba(255,255,255,.76);color:#65748a;padding:5px 9px;font:inherit;font-size:10px;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease}#skin-options button.is-active{border-color:#739bd1;background:#edf4ff;color:#255995;font-weight:650}#skin-options button:focus-visible{outline:2px solid #739bd1;outline-offset:2px}@media(prefers-reduced-motion:reduce){#skin-options button{transition:none}}
+</style>
+</head><body><div class="phone">
+<header class="top"><a class="back" href="../p04-selfie-guide/P04_Selfie_Guide.html">‹</a><div class="title">AI 面部分析报告</div><span class="help">报告说明</span></header>
+<section class="hero"><span class="eyebrow">FACE & SKIN · MAKEUP GUIDE</span><span class="demo" id="hero-source">体验版 · 示例报告</span><h1>找到适合今天的妆</h1><p>面部结构与妆前观察，转化为妆容灵感</p>
+<svg class="hero-mark" viewBox="0 0 110 119" fill="none"><path d="M55 5C31 5 19 24 19 53c0 31 14 53 36 61 22-8 36-30 36-61C91 24 79 5 55 5Z" stroke="white" stroke-width="1.2"/><path d="M32 48c7-6 17-6 23 0m1 0c6-6 16-6 23 0M55 49l-4 19 4 3 4-3m-13 15c6 4 12 4 18 0" stroke="white" stroke-width="1.1"/><path d="M29 35l26 13 26-13M32 48l19 20m23-20L55 68m-9 18 9-17 9 17m-9-81v108" stroke="white" stroke-width=".65" stroke-dasharray="2 4" opacity=".8"/></svg></section>
+<main>
+<div class="summary"><div class="summary-card"><div class="sum-label">面部结构</div><div class="sum-value">未进行实时检测</div><div class="sum-foot">五官关键点与轮廓比例参考</div></div><div class="summary-card"><div class="sum-label">妆前观察</div><div class="sum-value">不确定 · 可补充</div><div class="sum-foot">体验版未检测肤况</div></div></div>
+<section class="recommend"><p id="preference-description" class="note" hidden></p><div class="section-head"><h2>为你推荐</h2><span>3 款风格参考 · 可切换</span></div>
+<div class="look-photo"><img id="look-img" src="../../images/look-sample-1.jpg" alt="轻泰氛围感日常妆正脸效果图"><div class="photo-wash"></div><div class="photo-top"><span class="photo-tag">AI 妆容灵感</span><span class="photo-tag">演示样片</span></div><div class="photo-bottom"><div class="look-name" id="look-name">轻泰氛围感日常妆</div><div class="look-sub" id="look-sub">自然提气色 · 日常约会都适合</div><div class="look-meta"><span id="look-tone">奶咖暖棕</span><span id="look-time">建议约 45 分钟</span></div></div></div>
+<div class="look-switch"><button class="look-btn active" data-look="thai"><strong>轻泰氛围感</strong>日常妆</button><button class="look-btn" data-look="peach"><strong>清透蜜桃</strong>原生感</button><button class="look-btn" data-look="smoky"><strong>冷调猫系</strong>烟熏妆</button></div>
+</section>
+<section class="details"><h2 class="detail-title">分析参考 <span id="report-source-tag" class="data-tag">体验样例</span></h2>
+<details class="fold"><summary>面部结构与五官</summary><div class="fold-content"><p><b>脸型倾向</b>　<span id="face-shape-value">体验样例 · 柔和椭圆</span></p><p><b>面部比例</b>　<span id="face-proportion-value">未进行实时检测</span></p><p><b>五官轮廓</b>　<span id="face-points">眉眼、鼻部与唇形 · 示意</span></p><p>妆容方向：保留自然轮廓，用柔和眼线和轻量修容突出五官层次。</p></div></details>
+<details class="fold"><summary>肤质偏好（由你补充）</summary><div class="fold-content"><p><b>肤质偏好</b>　<span id="skin-type-value">尚未确定 · 由你补充</span></p><p><b>模型能力</b>　本演示未接入肤况识别</p><div id="skin-options" class="skin-tags" role="group" aria-label="选择平时的肤质感受"><button type="button" data-skin-type="dry">偏干</button><button type="button" data-skin-type="oily">偏油</button><button type="button" data-skin-type="combo">混合</button><button type="button" data-skin-type="sensitive">易敏感</button><button type="button" data-skin-type="unsure" class="is-active" aria-pressed="true">不确定</button></div>
+<p id="skin-description" style="margin-top:9px">肤质由你自述；选择后仅调整妆前提示，不代表皮肤检测。</p><p style="margin-top:9px">如有不适或易敏感情况，请优先使用自己熟悉的产品。</p></div></details>
+<p id="report-note" class="note">当前报告为体验样例。真实脸型比例仅在本机关键点定位成功后显示；肤质由你自述，不构成医学诊断。</p>
+</section></main>
+<footer class="bottom"><a id="next-look" class="cta" href="../p06-look-detail/P06_Look_Detail.html?look=thai">查看妆容详情 <small>›</small></a></footer>
+</div>
+<script>
+const looks={
+ thai:{name:"轻泰氛围感日常妆",sub:"自然提气色 · 日常约会都适合",tone:"奶咖暖棕",time:"建议约 45 分钟",src:"../../images/look-sample-1.jpg",alt:"轻泰氛围感日常妆正脸效果图"},
+ peach:{name:"清透蜜桃原生感",sub:"轻盈柔和 · 通勤约会都适合",tone:"蜜桃粉橘",time:"建议约 40 分钟",src:"../../images/look-sample-2.jpg",alt:"清透蜜桃原生感正脸效果图"},
+ smoky:{name:"冷调猫系烟熏妆",sub:"眼神鲜明 · 派对拍摄更出片",tone:"冷棕灰调",time:"建议约 60 分钟",src:"../../images/look-sample-3.jpg",alt:"冷调猫系烟熏妆正脸效果图"}
+};
+const img=document.getElementById("look-img"),nameEl=document.getElementById("look-name"),subEl=document.getElementById("look-sub"),toneEl=document.getElementById("look-tone"),timeEl=document.getElementById("look-time"),cta=document.getElementById("next-look");
+function chooseLook(key){key=Object.hasOwn(looks,key)?key:"thai";const d=looks[key];img.style.opacity=".45";setTimeout(()=>{img.src=d.src;img.alt=d.alt;nameEl.textContent=d.name;subEl.textContent=d.sub;toneEl.textContent=d.tone;timeEl.textContent=d.time;img.style.opacity="1"},100);document.querySelectorAll(".look-btn").forEach(b=>b.classList.toggle("active",b.dataset.look===key));const routeParams=new URLSearchParams(location.search);routeParams.set("look",key);history.replaceState(null,"",location.pathname+"?"+routeParams.toString());cta.href="../p06-look-detail/P06_Look_Detail.html?"+routeParams.toString()}
+const initialParams=new URLSearchParams(location.search);const style=initialParams.get("style")||"fresh";const initialLook=initialParams.get("look")||(style==="defined"||initialParams.get("scene")==="event"?"smoky":style==="soft"?"thai":"peach");chooseLook(initialLook);document.querySelectorAll(".look-btn").forEach(b=>b.addEventListener("click",()=>chooseLook(b.dataset.look)));
+</script><script>
+(function(){
+  var params=new URLSearchParams(location.search);
+  var summary = null;
+  try { summary = JSON.parse(sessionStorage.getItem('zhuangyu.faceSummary')); } catch {}
+  var shape = summary?.shape || '';
+  var ratio = summary?.ratio || '';
+  var detected = Boolean(summary?.points && shape && ratio);
+  var topCards = document.querySelectorAll('.sum-value');
+  if(detected){
+    if(topCards[0])topCards[0].textContent=shape;
+    var hero=document.querySelector('.demo');
+    if(hero)hero.textContent='体验版 · 本机定位';
+    document.getElementById('face-points').textContent=summary.points+' 个关键点 · 包含眉眼、鼻部、唇线和轮廓';
+  }
+  var source=document.getElementById('report-source-tag');
+  var shapeEl=document.getElementById('face-shape-value');
+  var ratioEl=document.getElementById('face-proportion-value');
+  var note=document.getElementById('report-note');
+  if(detected&&shape){
+    if(source)source.textContent='本机轮廓参考';
+    if(shapeEl)shapeEl.textContent=shape+' · 本机估算';
+    if(ratioEl)ratioEl.textContent=ratio?'纵向 / 横向比例 '+ratio+' · 本机估算':'由本机关键点估算';
+    if(note)note.textContent='脸型趋势由本机面部关键点比例粗略估算，仅作妆造沟通参考；未上传或保存摄像画面。肤质由你自述，不构成医学诊断。';
+  }else{
+    if(source)source.textContent='体验样例';
+    if(shapeEl)shapeEl.textContent='体验样例 · 柔和椭圆';
+    if(ratioEl)ratioEl.textContent='未进行实时检测 · 不代表你的面部数据';
+    if(note)note.textContent='当前为体验样例，未完成实时面部定位。肤质由你自述，页面中的妆容图片与分析文案均为演示内容，不构成医学诊断。';
+  }
+  var labels={dry:'偏干',oily:'偏油',combo:'混合',sensitive:'易敏感',unsure:'不确定'};
+  var tips={dry:'妆前可优先考虑保湿打底，按需局部定妆。',oily:'妆前可优先考虑轻薄底妆与分区定妆。',combo:'可按区域调整妆前保湿与定妆方式。',sensitive:'优先使用自己熟悉的产品，先做局部测试。',unsure:'先以舒适和贴合为主，肤质偏好之后也可再补充。'};
+  var selected='unsure';
+  try { selected=sessionStorage.getItem('zhuangyu.skinPreference')||'unsure'; } catch {}
+  if(!labels[selected])selected='unsure';
+  var value=document.getElementById('skin-type-value');
+  var desc=document.getElementById('skin-description');
+  function setSkin(key,writeUrl){
+    if(!labels[key])key='unsure';
+    selected=key;
+    if(value)value.textContent=labels[key]+' · 由你自述';
+    if(topCards[1])topCards[1].textContent=labels[key]+' · 自述';
+    if(desc)desc.textContent=tips[key]+' 此处为妆前搭配提示，不是皮肤检测。';
+    document.querySelectorAll('#skin-options [data-skin-type]').forEach(function(button){
+      var active=button.getAttribute('data-skin-type')===key;
+      button.classList.toggle('is-active',active);
+      button.setAttribute('aria-pressed',active?'true':'false');
+    });
+    if(writeUrl){
+      try { sessionStorage.setItem('zhuangyu.skinPreference',key); } catch {}
     }
-    .anim-fade-up { animation: editorialFadeUp 380ms cubic-bezier(0.2, 0, 0, 1) both; }
-    .anim-delay-1 { animation-delay: 100ms; }
-    .anim-delay-2 { animation-delay: 200ms; }
-    @media (prefers-reduced-motion: reduce) {
-      .anim-fade-up { animation: none !important; }
-    }
-  </style>
-</head>
-<body class="bg-light-surface-bright text-light-on-surface antialiased">
-  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface-bright flex flex-col relative pb-28">
-
-    <!-- 区块一：日系暖杏云雾渐变主结果区（分层呈现演示评分） -->
-    <header class="relative bg-gradient-to-b from-hero-top to-hero-mid px-page-margin pt-gutter-lg pb-16 text-light-on-primary flex flex-col gap-gutter-lg">
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
-        <div class="absolute -top-6 -left-8 w-44 h-24 rounded-full bg-light-surface-container-lowest/20 blur-2xl"></div>
-        <div class="absolute top-6 right-2 w-40 h-20 rounded-full bg-light-inverse-primary/25 blur-2xl"></div>
-        <div class="absolute bottom-8 left-1/3 w-48 h-16 rounded-full bg-light-surface-container-lowest/15 blur-xl"></div>
-      </div>
-      <div class="relative z-10 flex items-center justify-between">
-        <a href="../p04-selfie-guide/P04_Selfie_Guide.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary font-label text-label-sm">
-          <span class="material-symbols-outlined text-label-sm">arrow_back</span>
-          <span data-design-text-token="label-sm">返回</span>
-        </a>
-        <div class="flex items-center gap-gutter-xs">
-          <button id="toggle-photo-mode" type="button" class="px-gutter-sm py-0.5 rounded-full bg-hud-glass/45 backdrop-blur-md border border-light-on-primary/25 font-label text-label-sm text-light-on-primary">切换无自拍态</button>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-hud-glass/45 border border-light-on-primary/25">演示数据</span>
-        </div>
-      </div>
-
-      <div class="flex flex-col gap-gutter-xs">
-        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-primary">你的今日妆容报告</h1>
-        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary">已选：下班约会 · 自然上镜 · 标准预算 · 今天晚上</p>
-      </div>
-
-      <!-- 两项独立结果卡（严格分离：面容风格参考分 vs 本次妆容适配度） -->
-      <div class="relative z-10 grid grid-cols-2 gap-gutter-md">
-        <div id="face-score-card" class="anim-fade-up p-gutter-md rounded-xl bg-hud-glass/55 backdrop-blur-md border border-light-on-primary/25 flex flex-col gap-gutter-xs">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-inverse-primary">AI 面容风格参考分</span>
-          <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums">78<span class="text-title-md">/100</span></span>
-          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/85">仅作风格参考，不作排名</span>
-        </div>
-        <div class="anim-fade-up anim-delay-1 p-gutter-md rounded-xl bg-hud-glass/55 backdrop-blur-md border border-light-on-primary/25 flex flex-col gap-gutter-xs">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-inverse-primary">本次妆容适配度</span>
-          <span id="fit-score-value" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums">88<span class="text-title-md">/100</span></span>
-          <span id="fit-look-name" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/85">对应柔雾约会妆</span>
-        </div>
-      </div>
-      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b from-transparent to-light-surface-bright"></div>
-    </header>
-
-    <!-- 区块二：暖白留白区 · 推荐妆容 + 适配理由 + 照片肤况观察 -->
-    <main class="px-page-margin py-section flex flex-col gap-gutter-xl">
-      <!-- 推荐主妆容大图卡 -->
-      <section class="anim-fade-up anim-delay-2 flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between">
-          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">推荐妆容</h2>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">点击可切换替代方案</span>
-        </div>
-
-        <div class="relative rounded-xl overflow-hidden shadow-md">
-          <img id="rec-img" src="../../images/look_date.jpg" alt="柔雾约会妆示意" class="w-full h-56 object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-hud-glass/75 via-transparent to-transparent"></div>
-          <div class="absolute bottom-gutter-sm left-gutter-sm right-gutter-sm p-gutter-md rounded-lg bg-hud-glass/65 backdrop-blur-md border border-light-on-primary/25 text-light-on-primary flex items-end justify-between gap-gutter-sm">
-            <div class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-inverse-primary">约 45 分钟 · 演示参考</span>
-              <h3 id="rec-title" data-design-text-token="title-md" class="font-title text-title-md">柔雾约会妆</h3>
-              <span id="rec-price" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">¥268 - ¥368</span>
-            </div>
-            <a href="../p06-look-detail/P06_Look_Detail.html" class="px-gutter-md py-gutter-sm rounded-md bg-accent-ink text-light-on-primary font-label text-label-sm shrink-0">
-              <span data-design-text-token="label-sm">试试这个妆</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- 两种替代方向切换 -->
-        <div class="grid grid-cols-3 gap-gutter-sm">
-          <button type="button" data-look="date" class="alt-look-btn px-gutter-sm py-gutter-sm rounded-md border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">柔雾约会妆 88</button>
-          <button type="button" data-look="commute" class="alt-look-btn px-gutter-sm py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">清透通勤妆 82</button>
-          <button type="button" data-look="mood" class="alt-look-btn px-gutter-sm py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">氛围感眼妆 76</button>
-        </div>
-      </section>
-
-      <!-- 适配理由（最多三条） -->
-      <section class="flex flex-col gap-gutter-sm">
-        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">风格适配理由</h2>
-        <div class="p-gutter-md rounded-xl bg-light-surface-container flex flex-col gap-gutter-sm">
-          <p id="reason-1" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-balance">• 自然上镜偏好适合低饱和豆沙玫瑰唇色，灯光下更显气色。</p>
-          <p id="reason-2" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-balance">• 眼尾轻微拉长与柔和卧蚕阴影更契合约会近距离视角。</p>
-        </div>
-      </section>
-
-      <!-- 照片肤况观察（无自拍时不显示，绝不出现临床/疾病词） -->
-      <section id="skin-observe-section" class="flex flex-col gap-gutter-sm">
-        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">照片肤况观察（仅上妆参考）</h2>
-        <div class="p-gutter-md rounded-xl bg-light-surface-container flex flex-col gap-gutter-sm">
-          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">• <strong>T 区反光较明显</strong>：底妆建议薄涂后局部轻扫散粉定妆。</p>
-          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">• <strong>眼下颜色略深</strong>：适合先用少量暖调校色，再叠加轻薄遮瑕。</p>
-          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">提示：当前照片光线偏暖，色彩判断为 AI 演示参考，照片光线会影响外观观察。</p>
-        </div>
-      </section>
-    </main>
-
-    <!-- 固定底部行动栏 -->
-    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-light-surface-container-lowest/90 backdrop-blur-md border-t border-light-outline-variant/60 px-page-margin py-gutter-md flex items-center gap-gutter-md shadow-lg">
-      <a href="../p07-artist-list/P07_Artist_List.html" class="flex-1 py-gutter-sm px-gutter-md rounded-md border border-light-outline-variant text-light-on-surface font-label text-label-lg text-center">
-        <span data-design-text-token="label-lg">找人帮我化</span>
-      </a>
-      <a href="../p06-look-detail/P06_Look_Detail.html" class="flex-1 py-gutter-sm px-gutter-md rounded-md bg-accent-ink text-light-on-primary font-label text-label-lg text-center">
-        <span data-design-text-token="label-lg">试试这个妆</span>
-      </a>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      var noPhoto = window.location.search.indexOf('photo=0') !== -1;
-      var faceCard = document.getElementById('face-score-card');
-      var skinSec = document.getElementById('skin-observe-section');
-      var toggleBtn = document.getElementById('toggle-photo-mode');
-
-      function syncPhotoMode() {
-        if (faceCard) faceCard.hidden = noPhoto;
-        if (skinSec) skinSec.hidden = noPhoto;
-        if (toggleBtn) toggleBtn.textContent = noPhoto ? '切换有自拍态' : '切换无自拍态';
-      }
-      syncPhotoMode();
-
-      toggleBtn?.addEventListener('click', function () {
-        noPhoto = !noPhoto;
-        syncPhotoMode();
-      });
-
-      var lookMap = {
-        date: { score: '88', name: '柔雾约会妆', price: '¥268 - ¥368', img: '../../images/look_date.jpg', r1: '• 自然上镜偏好适合低饱和豆沙玫瑰唇色，灯光下更显气色。' },
-        commute: { score: '82', name: '清透通勤妆', price: '¥198 - ¥268', img: '../../images/hero_ai_makeup.jpg', r1: '• 强调原生皮肤质感与轻薄眉流，适合日常快速出门。' },
-        mood: { score: '76', name: '氛围感眼妆', price: '¥298 - ¥398', img: '../../images/look_cos.jpg', r1: '• 加重眼影层次与细闪提亮，适合晚间室内光线或拍照。' }
-      };
-
-      document.querySelectorAll('.alt-look-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var key = btn.getAttribute('data-look');
-          var d = lookMap[key];
-          if (!d) return;
-          document.querySelectorAll('.alt-look-btn').forEach(function (b) {
-            b.className = b === btn
-              ? 'alt-look-btn px-gutter-sm py-gutter-sm rounded-md border border-light-primary bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm'
-              : 'alt-look-btn px-gutter-sm py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm';
-          });
-          document.getElementById('fit-score-value').innerHTML = d.score + '<span class="text-title-md">/100</span>';
-          document.getElementById('fit-look-name').textContent = '对应' + d.name;
-          document.getElementById('rec-title').textContent = d.name;
-          document.getElementById('rec-price').textContent = d.price;
-          document.getElementById('rec-img').src = d.img;
-          document.getElementById('reason-1').textContent = d.r1;
-        });
-      });
-    })();
-  </script>
-</body>
-</html>
+  }
+  setSkin(selected,false);
+  document.querySelectorAll('#skin-options [data-skin-type]').forEach(function(button){
+    button.addEventListener('click',function(){setSkin(button.getAttribute('data-skin-type'),true);});
+  });
+  var back=document.querySelector('a[href*="P04_Selfie_Guide.html"]');
+  if(back)back.href='../p04-selfie-guide/P04_Selfie_Guide.html?'+new URLSearchParams(location.search).toString();
+})();
+</script>
+<script>
+(function(){
+  const params = new URLSearchParams(location.search);
+  const choice = [params.get('sceneLabel'), params.get('styleLabel')].filter(Boolean).join(' · ');
+  const target = document.getElementById('preference-description');
+  if(choice && target){
+    target.hidden=false;
+    target.textContent='按你的选择推荐 · '+choice;
+  }
+  const help = document.querySelector('.help');
+  const details = document.querySelector('.details');
+  if(help && details) {
+    const link = document.createElement('a');
+    link.className=help.className;
+    link.href='#report-details';
+    link.textContent=help.textContent;
+    help.replaceWith(link);
+    details.id='report-details';
+  }
+})();
+</script>
+</body></html>

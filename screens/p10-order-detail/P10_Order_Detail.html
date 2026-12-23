@@ -1,16 +1,13 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<!DOCTYPE html><html lang="zh-CN"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>P10 预约成功与订单详情 · 妆遇深圳</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config" src="../../tailwind.config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/stitch.css"><link rel="stylesheet" href="../../assets/fonts.css">
+
+
+
+
+
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
@@ -37,7 +34,7 @@
 
       <div class="relative z-10 flex items-center gap-gutter-md pt-gutter-xs">
         <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-hud-glass/50 backdrop-blur-md border border-light-on-primary/25">
-          <span id="status-icon" class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          <span id="status-icon" class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
         </span>
         <div class="flex flex-col gap-gutter-xs">
           <h1 id="status-title" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">演示预约成功</h1>
@@ -52,7 +49,7 @@
       <section class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">虚构订单编号</span>
-          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">DEMO-20261222-0841</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums" id="order-id">DEMO-0841</span>
         </div>
         <div class="flex items-center justify-between">
           <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">服务项目</span>
@@ -60,15 +57,15 @@
         </div>
         <div class="flex items-center justify-between">
           <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">化妆师</span>
-          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">林知夏</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface" id="order-provider">林知夏</span>
         </div>
         <div class="flex items-center justify-between">
           <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">预约时间</span>
-          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">2026-12-22 18:30</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums" id="order-time">今天 18:30</span>
         </div>
         <div class="flex items-center justify-between">
           <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">服务地点</span>
-          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">南山区科技园南区 · 光影工作室</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface" id="order-place">南山区科技园南区 · 光影工作室</span>
         </div>
         <div class="flex items-center justify-between border-t border-light-outline-variant pt-gutter-sm">
           <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">演示金额</span>
@@ -102,41 +99,8 @@
     </div>
   </div>
 
-  <script>
-    (function () {
-      var isPending = window.location.search.indexOf('pending=1') !== -1;
-      var toast = document.getElementById('toast');
 
-      function showToast(msg) {
-        if (!toast) return;
-        toast.textContent = msg;
-        toast.hidden = false;
-        setTimeout(function () { toast.hidden = true; }, 2000);
-      }
 
-      function renderStatus() {
-        document.getElementById('status-icon').textContent = isPending ? 'hourglass_top' : 'check_circle';
-        document.getElementById('status-title').textContent = isPending ? '等待化妆师确认' : '演示预约成功';
-        document.getElementById('status-sub').textContent = isPending
-          ? '复杂妆造需求已提交（演示数据），预计由化妆师确认档期后生效'
-          : '此为演示结果，不会产生真实订单或扣款';
-        document.getElementById('order-svc').textContent = isPending ? '二次元 COS 角色全妆' : '柔雾约会快妆';
-        document.getElementById('order-amt').textContent = isPending ? '¥358' : '¥268';
-        document.getElementById('toggle-status-btn').textContent = isPending ? '切换成功态' : '切换待确认态';
-      }
-      renderStatus();
 
-      document.getElementById('toggle-status-btn')?.addEventListener('click', function () {
-        isPending = !isPending;
-        renderStatus();
-      });
-      document.getElementById('cancel-demo-btn')?.addEventListener('click', function () {
-        showToast('演示提示：不会触发真实退款，可在订单列表查看');
-      });
-      document.getElementById('support-demo-btn')?.addEventListener('click', function () {
-        showToast('演示客服入口：工作日 09:00-21:00');
-      });
-    })();
-  </script>
-</body>
-</html>
+<script src="../../assets/demo-flow.js"></script>
+</body></html>
